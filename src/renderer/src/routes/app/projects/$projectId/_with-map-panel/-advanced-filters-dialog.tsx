@@ -489,16 +489,20 @@ export function AdvancedFiltersDialogContent({
 															}
 															onChange={(_event, checked) => {
 																formField.handleChange((prev) => {
-																	if (prev) {
+																	if (prev === undefined) {
 																		return checked
-																			? [...prev, option.id]
-																			: prev.filter(
-																					(previousOptionId) =>
-																						previousOptionId !== option.id,
-																				)
+																			? [option.id]
+																			: options
+																					.filter((o) => o.id !== option.id)
+																					.map((o) => o.id)
 																	}
 
-																	return checked ? [option.id] : prev
+																	return checked
+																		? [...prev, option.id]
+																		: prev.filter(
+																				(previousOptionId) =>
+																					previousOptionId !== option.id,
+																			)
 																})
 															}}
 															sx={{
