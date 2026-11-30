@@ -15,12 +15,6 @@ By default, core sets up a file watcher for the `fallbackMapPath` option that's 
 
 Terminating the start command UI left the app running. Issue is already fixed upstream (see https://github.com/electron/forge/pull/4437) but not released yet.
 
-## @homebridge/ciao
-
-### [Do not exit the process on republishing errors](./@homebridge+ciao+1.3.12+001+handle-republish-errors.patch)
-
-Instead of exiting the process on republishing errors, we emit events that allow graceful error handling to occur in consuming application code. See description in https://github.com/gmaclennan/ciao/pull/1 for more details.
-
 ## electron-installer-redhat
 
 ### [Fix rpm installer creation when using rpm >=4.20](../patches-linux/electron-installer-redhat+4.0.0+001+fix-rpm-installer-creation.patch)
