@@ -65,11 +65,11 @@
 		"vite:build": "vite build src/renderer"
 	},
 	"dependencies": {
-		"@comapeo/core": "7.5.2",
+		"@comapeo/core": "8.0.0",
 		"@comapeo/crypto": "2.0.0",
 		"@comapeo/default-categories": "1.1.2",
 		"@comapeo/fallback-smp": "1.0.0",
-		"@comapeo/ipc": "11.0.0",
+		"@comapeo/ipc": "11.0.1",
 		"@comapeo/map-server": "3.1.0",
 		"@formatjs/intl": "6.2.1",
 		"@homebridge/ciao": "1.4.1",
@@ -88,7 +88,7 @@
 		"zustand": "5.1.0"
 	},
 	"devDependencies": {
-		"@comapeo/core-react": "12.0.8",
+		"@comapeo/core-react": "12.1.0",
 		"@electron-forge/cli": "8.0.1",
 		"@electron-forge/maker-deb": "8.0.1",
 		"@electron-forge/maker-dmg": "8.0.1",
