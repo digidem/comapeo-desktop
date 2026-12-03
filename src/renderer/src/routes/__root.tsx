@@ -9,6 +9,7 @@ import type { IntlShape } from 'react-intl'
 
 import type { LocaleState } from '../../../shared/intl.ts'
 import type { ActiveProjectIdStore } from '../contexts/active-project-id-store-context.ts'
+import type { TestingSettingsStore } from '../contexts/testing-settings-store-context.ts'
 
 export interface RootRouterContext {
 	activeProjectIdStore: ActiveProjectIdStore
@@ -17,6 +18,7 @@ export interface RootRouterContext {
 	history: RouterHistory
 	localeState: LocaleState
 	queryClient: QueryClient
+	testingSettingsStore: TestingSettingsStore
 }
 
 export const Route = createRootRouteWithContext<RootRouterContext>()({

@@ -59,6 +59,7 @@ import {
 	ListItemButtonLink,
 	type IconButtonLinkProps,
 } from '../../../../components/link.tsx'
+import { useTestingSettings } from '../../../../contexts/testing-settings-store-context.ts'
 import { useIconSizeBasedOnTypography } from '../../../../hooks/icon.ts'
 import {
 	COMAPEO_CORE_REACT_ROOT_QUERY_KEY,
@@ -180,6 +181,10 @@ function RouteComponent() {
 		select: (matches) => {
 			return matches.at(-1)!
 		},
+	})
+
+	const enableTestData = useTestingSettings((state) => {
+		return state.enableTestData
 	})
 
 	const { data: members } = useManyMembers({ projectId, includeLeft: true })
@@ -350,8 +355,7 @@ function RouteComponent() {
 								</ListItem>
 							)}
 
-							{__APP_TYPE__ !== 'production' &&
-							import.meta.env.VITE_FEATURE_TEST_DATA_UI === 'true' ? (
+							{enableTestData ? (
 								<Suspense>
 									<TestDataTabLink
 										disabled={

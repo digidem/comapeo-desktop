@@ -38,6 +38,10 @@ import {
 	LocalPeersStoreProvider,
 	createLocalPeersStore,
 } from './contexts/local-peers-store-context.ts'
+import {
+	TestingSettingsStoreProvider,
+	createTestingSettingsStore,
+} from './contexts/testing-settings-store-context.ts'
 import { routeTree } from './generated/routeTree.gen.ts'
 import { useNetworkConnectionChangeListener } from './hooks/network.ts'
 import { PORTAL_CONTAINER_ID, TITLE_BAR_HEIGHT } from './lib/constants.ts'
@@ -57,6 +61,13 @@ const { coreClient, servicesClient } = initRpcClients()
 const localPeersStore = createLocalPeersStore({ coreClient })
 const activeProjectIdStore = createActiveProjectIdStore({
 	initialValue: window.runtime.getInitialProjectId(),
+})
+const testingSettingsStore = createTestingSettingsStore({
+	initialValue: {
+		enableTestData:
+			__APP_TYPE__ !== 'production' &&
+			import.meta.env.VITE_FEATURE_TESTING_SETTINGS === 'true',
+	},
 })
 
 const queryClient = new QueryClient({
@@ -85,6 +96,7 @@ const router = createRouter({
 		// NOTE: Populated at render time
 		localeState: undefined!,
 		queryClient,
+		testingSettingsStore,
 	},
 	defaultPreload: 'intent',
 	// Since we're using React Query, we don't want loader calls to ever be stale
@@ -159,56 +171,60 @@ export function App() {
 			<ThemeProvider theme={theme}>
 				<CssBaseline enableColorScheme />
 
-				<ActiveProjectIdStoreProvider value={activeProjectIdStore}>
-					<QueryClientProvider client={queryClient}>
-						<IntlProvider>
-							<NetworkConnectionChangeListener />
+				<TestingSettingsStoreProvider value={testingSettingsStore}>
+					<ActiveProjectIdStoreProvider value={activeProjectIdStore}>
+						<QueryClientProvider client={queryClient}>
+							<IntlProvider>
+								<NetworkConnectionChangeListener />
 
-							<Box sx={{ height: '100dvh' }}>
-								{platform === 'darwin' ? (
-									<AppTitleBar platform={platform} testId="app-title-bar" />
-								) : null}
+								<Box sx={{ height: '100dvh' }}>
+									{platform === 'darwin' ? (
+										<AppTitleBar platform={platform} testId="app-title-bar" />
+									) : null}
 
-								<Box
-									id={PORTAL_CONTAINER_ID}
-									sx={{ height: MAIN_CONTENT_HEIGHT }}
-								>
-									<Suspense
-										fallback={
-											<Box
-												sx={{
-													display: 'flex',
-													justifyContent: 'center',
-													alignItems: 'center',
-													height: '100%',
-												}}
-											>
-												<CircularProgress />
-											</Box>
-										}
+									<Box
+										id={PORTAL_CONTAINER_ID}
+										sx={{ height: MAIN_CONTENT_HEIGHT }}
 									>
-										<ComapeoCoreProvider
-											clientApi={coreClient}
-											queryClient={queryClient}
-											getMapServerBaseUrl={servicesClient.mapServer.getBaseUrl}
+										<Suspense
+											fallback={
+												<Box
+													sx={{
+														display: 'flex',
+														justifyContent: 'center',
+														alignItems: 'center',
+														height: '100%',
+													}}
+												>
+													<CircularProgress />
+												</Box>
+											}
 										>
-											<LocalPeersStoreProvider value={localPeersStore}>
-												<WithAddedRouteContext>
-													{({ formatMessage, localeState }) => (
-														<RouterProvider
-															router={router}
-															context={{ formatMessage, localeState }}
-														/>
-													)}
-												</WithAddedRouteContext>
-											</LocalPeersStoreProvider>
-										</ComapeoCoreProvider>
-									</Suspense>
+											<ComapeoCoreProvider
+												clientApi={coreClient}
+												queryClient={queryClient}
+												getMapServerBaseUrl={
+													servicesClient.mapServer.getBaseUrl
+												}
+											>
+												<LocalPeersStoreProvider value={localPeersStore}>
+													<WithAddedRouteContext>
+														{({ formatMessage, localeState }) => (
+															<RouterProvider
+																router={router}
+																context={{ formatMessage, localeState }}
+															/>
+														)}
+													</WithAddedRouteContext>
+												</LocalPeersStoreProvider>
+											</ComapeoCoreProvider>
+										</Suspense>
+									</Box>
 								</Box>
-							</Box>
-						</IntlProvider>
-					</QueryClientProvider>
-				</ActiveProjectIdStoreProvider>
+							</IntlProvider>
+						</QueryClientProvider>
+					</ActiveProjectIdStoreProvider>
+				</TestingSettingsStoreProvider>
 			</ThemeProvider>
 		</StrictMode>
 	)
