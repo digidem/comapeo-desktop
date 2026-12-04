@@ -319,6 +319,14 @@
     "description": "Accessible label for link item that navigates to language settings page.",
     "message": "Go to language settings."
   },
+  "routes.app.settings.index.testDataOptionLabel": {
+    "description": "Label for option to enable test data.",
+    "message": "Enable test data"
+  },
+  "routes.app.settings.index.testingSectionTitle": {
+    "description": "Text for testing section title.",
+    "message": "Testing"
+  },
   "routes.app.settings.index.unitSystemSettingsAccessibleLabel": {
     "description": "Accessible label for link item that navigates to unit system settings page.",
     "message": "Go to unit system settings."

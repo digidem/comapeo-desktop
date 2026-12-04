@@ -201,7 +201,7 @@ jobs:
           COMAPEO_METRICS_ACCESS_TOKEN: ${{ secrets.COMAPEO_METRICS_ACCESS_TOKEN }}
           COMAPEO_DIAGNOSTICS_METRICS_URL: ${{ vars.COMAPEO_DIAGNOSTICS_METRICS_URL }}
           ONLINE_STYLE_URL: ${{ secrets.ONLINE_STYLE_URL }}
-          VITE_FEATURE_TEST_DATA_UI: ${{ env.APP_TYPE == 'production' && 'false' || 'true' }}
+          VITE_FEATURE_TESTING_SETTINGS: ${{ env.APP_TYPE == 'production' && 'false' || 'true' }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           SENTRY_DSN: ${{ vars.COMAPEO_SENTRY_DSN }}
           SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
