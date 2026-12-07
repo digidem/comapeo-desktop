@@ -19,7 +19,7 @@ export type TestOptions = {
 }
 
 export const test = base.extend<{ appInfo: ElectronAppInfo } & TestOptions>({
-	appInfo: (
+	appInfo: async (
 		// eslint-disable-next-line no-empty-pattern
 		{},
 		use,
@@ -33,7 +33,7 @@ export const test = base.extend<{ appInfo: ElectronAppInfo } & TestOptions>({
 			)
 		}
 
-		use(appInfo)
+		await use(appInfo)
 	},
 	projectParams: [{ projectName: 'Project (e2e)' }, { option: true }],
 	userParams: [{ deviceName: 'Desktop (e2e)' }, { option: true }],
