@@ -49,6 +49,7 @@ function RouteComponent() {
 		select: (matches) => {
 			return matches.at(-1)!
 		},
+		structuralSharing: false,
 	})
 
 	const stepNumber = currentRoute.staticData?.onboardingStepNumber

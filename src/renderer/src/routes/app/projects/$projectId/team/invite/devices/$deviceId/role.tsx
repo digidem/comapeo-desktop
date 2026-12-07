@@ -27,8 +27,23 @@ function RouteComponent() {
 	const router = useRouter()
 	const navigate = useNavigate()
 
-	const { peerOnLoad } = Route.useRouteContext()
-	const { projectId, deviceId } = Route.useParams()
+	const peerOnLoad = Route.useRouteContext({
+		select: (context) => {
+			return context.peerOnLoad
+		},
+	})
+
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const deviceId = Route.useParams({
+		select: (params) => {
+			return params.deviceId
+		},
+	})
 
 	const updatedPeer = useLocalPeersState((peers) => {
 		return peers.find((p) => p.deviceId === deviceId)

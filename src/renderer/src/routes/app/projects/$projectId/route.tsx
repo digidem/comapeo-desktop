@@ -175,12 +175,17 @@ const NAV_ICON_SIZE = 24 as const
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const currentRoute = useChildMatches({
 		select: (matches) => {
 			return matches.at(-1)!
 		},
+		structuralSharing: false,
 	})
 
 	const enableTestData = useTestingSettings((state) => {
