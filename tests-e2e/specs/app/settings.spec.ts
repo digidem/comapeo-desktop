@@ -367,7 +367,7 @@ test('language', async ({ appInfo, userParams }) => {
 				const baseTag = languageCode.split('-')[0]!
 
 				const { nativeName } =
-					allLanguages[baseTag as keyof typeof allLanguages]!
+					allLanguages[baseTag as keyof typeof allLanguages]
 
 				const option = languagesMenuOptions.filter({
 					hasNotText: 'Follow System Preference',

@@ -43,7 +43,7 @@ test('solo', async ({ appInfo, projectParams, userParams }) => {
 
 			url.hash = url.hash + '/exchange'
 
-			page.goto(url.href)
+			await page.goto(url.href)
 		}
 
 		/// Main

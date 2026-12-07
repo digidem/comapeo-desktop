@@ -275,7 +275,7 @@ test.describe('project info settings', () => {
 
 			const projectInfoDialog = page.getByRole('dialog')
 
-			projectInfoDialog
+			await projectInfoDialog
 				.getByRole('link', { name: 'Edit Info', exact: true })
 				.click()
 
@@ -507,7 +507,7 @@ test.describe('project info settings', () => {
 					})
 					.fill(updatedProjectParams.projectName)
 
-				main
+				await main
 					.getByRole('textbox', { name: 'Short Description', exact: true })
 					.fill(updatedProjectParams.projectDescription)
 
