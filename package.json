@@ -72,7 +72,7 @@
 		"@comapeo/ipc": "11.0.1",
 		"@comapeo/map-server": "3.1.0",
 		"@formatjs/intl": "6.2.1",
-		"@homebridge/ciao": "1.4.1",
+		"@homebridge/ciao": "1.4.2",
 		"@sentry/electron": "8.5.0",
 		"atomically": "2.1.1",
 		"electron-context-menu": "5.1.0",
