@@ -158,7 +158,7 @@
 		"react": "19.3.1",
 		"react-dom": "19.3.1",
 		"react-intl": "12.2.3",
-		"react-resizable-panels": "4.27.0",
+		"react-resizable-panels": "4.27.1",
 		"spin-delay": "2.0.1",
 		"typescript": "npm:@typescript/typescript6@6.0.3",
 		"typescript-eslint": "8.74.0",
