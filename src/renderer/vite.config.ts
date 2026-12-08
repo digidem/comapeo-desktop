@@ -6,6 +6,7 @@ import formatJs from '@formatjs/unplugin/vite'
 import { sentryVitePlugin } from '@sentry/bundler-plugins/vite'
 import { tanstackRouter } from '@tanstack/router-plugin/vite'
 import react from '@vitejs/plugin-react'
+import { default as Sonda } from 'sonda/vite'
 import { defineConfig } from 'vite'
 import { iconsSpritesheet } from 'vite-plugin-icons-spritesheet'
 
@@ -67,9 +68,11 @@ export default defineConfig((configEnv) => {
 				authToken: process.env.SENTRY_AUTH_TOKEN,
 				telemetry: false,
 				sourcemaps: {
-					filesToDeleteAfterUpload: ['./**/*.map'],
+					// TEMP: Sonda needs sourcemaps in order to work
+					// filesToDeleteAfterUpload: ['./**/*.map'],
 				},
 			}),
+			Sonda({ format: 'json' }),
 		],
 		test: {},
 	}
