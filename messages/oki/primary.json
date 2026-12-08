@@ -1,8 +1,4 @@
 {
-  "$1.components.discard-edits-dialog.cancelButton": {
-    "description": "Text for button to cancel action.",
-    "message": "Noomtee"
-  },
   "$1.routes.app.index.leftProjectDialogCloseButton": {
     "description": "Text for button to close left project dialog.",
     "message": "Keer"
@@ -15,16 +11,8 @@
     "description": "Text for cancel button.",
     "message": "Noomtee"
   },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.cancelButtonText": {
-    "description": "Text for cancel button.",
-    "message": "Noomtee"
-  },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.deleteObservationConfirmationDialogCancel": {
     "description": "Text for cancel button of delete observation confirmation dialog.",
-    "message": "Noomtee"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.cancel": {
-    "description": "Label for cancel button.",
     "message": "Noomtee"
   },
   "$1.routes.app.projects.$projectId.team.$deviceId.cancelButton": {
@@ -38,9 +26,5 @@
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.close": {
     "description": "Text for button to leave invite flow.",
     "message": "Keer"
-  },
-  "$1.routes.app.settings.device-name.cancel": {
-    "description": "Label for cancel button.",
-    "message": "Noomtee"
   }
 }
