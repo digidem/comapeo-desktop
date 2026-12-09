@@ -1,8 +1,4 @@
 {
-  "$1.components.discard-edits-dialog.cancelButton": {
-    "description": "Text for button to cancel action.",
-    "message": "ரத்து செய்க"
-  },
   "$1.components.generic-route-error-component.error": {
     "description": "Label for error section",
     "message": "பிழை"
@@ -35,18 +31,6 @@
     "description": "Title text for success state of app usage consent dialog.",
     "message": "வெற்றி!"
   },
-  "$1.routes.app.index.joinProjectCardTitle": {
-    "description": "Title card for joining a project.",
-    "message": "திட்டத்தில் சேரவும்"
-  },
-  "$1.routes.app.index.joinProjectDialogTitle": {
-    "description": "Title of dialog shown for joining a project.",
-    "message": "திட்டத்தில் சேரவும்"
-  },
-  "$1.routes.app.projects.$projectId.-data-list.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "அவதானிப்புகள்"
-  },
   "$1.routes.app.projects.$projectId.-map-panel.zoomToData": {
     "description": "Text displayed when hovering over map control for zooming to data.",
     "message": "தரவைப் பெரிதாக்கவும்"
@@ -67,22 +51,6 @@
     "description": "Title of the download page.",
     "message": "பதிவிறக்கு"
   },
-  "$1.routes.app.projects.$projectId.download.successPanelDone": {
-    "description": "Button text for exiting success panel.",
-    "message": "முடிந்தது"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelTitle": {
-    "description": "Title text for success panel.",
-    "message": "வெற்றி!"
-  },
-  "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelInviteLink": {
-    "description": "Text for link that navigates to invite page.",
-    "message": "சாதனத்தை அழைக்கவும்"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-edit-category-panel.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "அவதானிப்புகள்"
-  },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.cancelButtonText": {
     "description": "Text for cancel button.",
     "message": "ரத்து செய்க"
@@ -90,22 +58,6 @@
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.saveButtonText": {
     "description": "Text for save button.",
     "message": "சேமிக்கவும்"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-sections.fieldAnswerNoAnswer": {
-    "description": "Fallback text displayed if field has no meaningful value.",
-    "message": "பதில் இல்லை"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.cancelButtonText": {
-    "description": "Text for cancel button.",
-    "message": "ரத்து செய்க"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.saveButtonText": {
-    "description": "Text for save button.",
-    "message": "சேமிக்கவும்"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.changeCategory": {
-    "description": "Text for button to change category.",
-    "message": "மாற்றுக"
   },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.deleteObservationButtonText": {
     "description": "Text for delete observation button.",
@@ -122,22 +74,6 @@
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.navTitle": {
     "description": "Title of the observation details page.",
     "message": "அவதானிப்புகள்"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "அவதானிப்புகள்"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.categoriesActionLabel": {
-    "description": "Text for action to update categories set.",
-    "message": "புதுப்பி"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.projectInfoActionLabel": {
-    "description": "Text for action to update project info.",
-    "message": "திருத்து"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.cancel": {
-    "description": "Label for cancel button.",
-    "message": "ரத்து செய்க"
   },
   "$1.routes.app.projects.$projectId.settings.info.save": {
     "description": "Label for save button.",
@@ -159,49 +95,9 @@
     "description": "Title of the team collaborator info page when the leave project flow is initiated.",
     "message": "திட்டத்தை விட்டு வெளியேறவும்"
   },
-  "$1.routes.app.projects.$projectId.team.index.inviteDevice": {
-    "description": "Text for button that initiates steps for inviting device to project.",
-    "message": "சாதனத்தை அழைக்கவும்"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.-shared.disconnected-indicator.disconnected": {
-    "description": "Text displayed when external device is disconnected.",
-    "message": "துண்டிக்கப்பட்டது"
-  },
   "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.descriptionSectionTitle": {
     "description": "Title for description section.",
     "message": "விளக்கம்"
-  },
-  "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "அவதானிப்புகள்"
-  },
-  "$1.routes.app.route.appSettingsTabLabel": {
-    "description": "Label for app settings tab link in navigation.",
-    "message": "அமைப்புகள்"
-  },
-  "$1.routes.app.settings.device-name.cancel": {
-    "description": "Label for cancel button.",
-    "message": "ரத்து செய்க"
-  },
-  "$1.routes.app.settings.device-name.inputLabel": {
-    "description": "Label for the device name input.",
-    "message": "சாதனத்தின் பெயர்"
-  },
-  "$1.routes.app.settings.device-name.navTitle": {
-    "description": "Title of the device name settings page.",
-    "message": "சாதனத்தின் பெயர்"
-  },
-  "$1.routes.app.settings.device-name.save": {
-    "description": "Label for save button.",
-    "message": "சேமிக்கவும்"
-  },
-  "$1.routes.app.settings.index.editDeviceName": {
-    "description": "Button text for navigating to page to edit device name.",
-    "message": "திருத்து"
-  },
-  "$1.routes.app.settings.language.title": {
-    "description": "Title of the language settings page.",
-    "message": "மொழி"
   },
   "$1.routes.onboarding.data-and-privacy.next": {
     "description": "Text for link to next step in onboarding.",
