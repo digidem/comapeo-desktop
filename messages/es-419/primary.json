@@ -3,6 +3,14 @@
     "description": "Name of the app displayed in the title bar.",
     "message": "<b><orange>Co</orange>Mapeo</b> <blue>Escritorio</blue>"
   },
+  "$1.components.discard-edits-dialog.cancelButton": {
+    "description": "Text for button to cancel action.",
+    "message": "Cancelar"
+  },
+  "$1.components.discard-edits-dialog.confirmButton": {
+    "description": "Text for button to confirm discarding changes.",
+    "message": "Descartar y continuar"
+  },
   "$1.components.discard-edits-dialog.title": {
     "description": "Title of dialog displayed when trying to leave page while editing observation.",
     "message": "¿Descartar ediciones?"
@@ -139,9 +147,33 @@
     "description": "Title text for success state of app usage consent dialog.",
     "message": "¡Éxito!"
   },
+  "$1.routes.app.index.comapeoSettings": {
+    "description": "Title for button to navigate to CoMapeo settings.",
+    "message": "Ajustes de CoMapeo"
+  },
   "$1.routes.app.index.createProjectButton": {
     "description": "Text for button to create project.",
     "message": "Crear proyecto"
+  },
+  "$1.routes.app.index.getStartedDescription": {
+    "description": "Description text for get started panel.",
+    "message": "Este dispositivo no tiene proyectos. Coordina con un equipo para unirte a uno o comenzar un nuevo proyecto."
+  },
+  "$1.routes.app.index.getStartedMapAnywhereDetail": {
+    "description": "Detail about mapping in get started panel.",
+    "message": "Mapea en cualquier lugar y en todos lados"
+  },
+  "$1.routes.app.index.getStartedOwnDataDetail": {
+    "description": "Detail about data ownership in get started panel.",
+    "message": "Posee y maneja tus datos"
+  },
+  "$1.routes.app.index.getStartedShareDetail": {
+    "description": "Detail about sharing in get started panel.",
+    "message": "Comparte de forma segura con otras personas"
+  },
+  "$1.routes.app.index.getStartedTitle": {
+    "description": "Title text for get started panel.",
+    "message": "¡{name} está listo!"
   },
   "$1.routes.app.index.leftProjectDialogCloseButton": {
     "description": "Text for button to close left project dialog.",
@@ -150,6 +182,10 @@
   "$1.routes.app.index.leftProjectDialogTitle": {
     "description": "Title text for left project dialog.",
     "message": "Este dispositivo ha dejado el proyecto {name}."
+  },
+  "$1.routes.app.index.pageTitle": {
+    "description": "Title of home page.",
+    "message": "Proyectos de {name}"
   },
   "$1.routes.app.index.projectActionDialogGoBack": {
     "description": "Text for button to close project join/create dialog.",
@@ -175,6 +211,18 @@
     "description": "Error message for when project name is too short.",
     "message": "Introduzca un nombre de proyecto"
   },
+  "$1.routes.app.index.projectsListSectionTitleCurrent": {
+    "description": "Title for section displaying current project.",
+    "message": "Proyecto actual"
+  },
+  "$1.routes.app.index.projectsListSectionTitleOthers": {
+    "description": "Title for section displaying all other projects.",
+    "message": "Otros proyectos"
+  },
+  "$1.routes.app.index.startNewProject": {
+    "description": "Title for button to start a new project.",
+    "message": "Empezar nuevo proyecto"
+  },
   "$1.routes.app.index.startProjectDialogDescription": {
     "description": "Description of dialog shown for starting a project.",
     "message": "Nombra su proyecto."
@@ -187,9 +235,85 @@
     "description": "Fallback for when project is missing a name.",
     "message": "Proyecto sin nombre"
   },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFilterAll": {
+    "description": "Text shown when all categories are being shown.",
+    "message": "Todas las categorías"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFilterDeselectAll": {
+    "description": "Text for button to deselect all categories.",
+    "message": "Deseleccionar todo"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFilterNotCategorized": {
+    "description": "Text for category filter option for data without a matching category.",
+    "message": "No categorizado"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFilterSelectAll": {
+    "description": "Text for button to select all categories.",
+    "message": "Selecciona todo"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFilterValue": {
+    "description": "Text displayed describing the selected category filters.",
+    "message": "{count, plural, =0 {0 Categorías} one {# Categoría} other {# Categorías}}"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoriesFiltersAdvanced": {
+    "description": "Text for button to clear all filters",
+    "message": "Avanzado"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.categoryUnavailable": {
+    "description": "Text for tooltip that appears when hovering over outdated active category filter.",
+    "message": "Categoría no disponible"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.clearFilters": {
+    "description": "Text for button to clear all filters",
+    "message": "Limpiar todo"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterOptionCustom": {
+    "description": "Text for label used for custom date range option.",
+    "message": "{start, date, long} a {end, date, long}"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterOptionFromStart": {
+    "description": "Text for option to show data from earliest starting date.",
+    "message": "Desde el inicio"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterOptionLastNDays": {
+    "description": "Text for option to show data from the last N days.",
+    "message": "Último {count, number} Días"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterOptionSame": {
+    "description": "Text for option to show data from the same month.",
+    "message": "Mismo mes"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterOptionSameYear": {
+    "description": "Text for option to show data from the same year.",
+    "message": "Mismo año"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.dateFilterValueCustom": {
+    "description": "Text for value displayed when custom date range is selected.",
+    "message": "Personalizar"
+  },
   "$1.routes.app.projects.$projectId.-data-list.downloadObservations": {
     "description": "Link text to navigate to download observations page.",
     "message": "Descargar observaciones"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.listTitle": {
+    "description": "Title for listed data page.",
+    "message": "Lista"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.noResultsResetFilters": {
+    "description": "Text for button to reset filters when no results are available based on active filters.",
+    "message": "Reinicia los filtros"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.noResultsTitle": {
+    "description": "Title for panel when no results are available based on active filters.",
+    "message": "Sin resultados"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.observationCategoryNameFallback": {
+    "description": "Fallback name for observation without a matching category.",
+    "message": "No categorizado"
+  },
+  "$1.routes.app.projects.$projectId.-data-list.resultsCount": {
+    "description": "Number of items listed",
+    "message": "{count, plural, =0 {No hay resultados} one {# resultado} other {# resultados}}"
   },
   "$1.routes.app.projects.$projectId.-data-list.trackItemTitle": {
     "description": "Title for list item that is a track.",
@@ -198,6 +322,10 @@
   "$1.routes.app.projects.$projectId.-map-panel.cannotDisplayFeature": {
     "description": "Text displayed when map feature for selected data cannot be displayed",
     "message": "No se puede mostrar la función"
+  },
+  "$1.routes.app.projects.$projectId.-map-panel.hideOthers": {
+    "description": "Text for map control that toggles visibility of map features that are not included by filters.",
+    "message": "Ocultar otros"
   },
   "$1.routes.app.projects.$projectId.-map-panel.zoomToData": {
     "description": "Text displayed when hovering over map control for zooming to data.",
@@ -259,6 +387,34 @@
     "description": "Title of the download observations page.",
     "message": "Descargar observaciones"
   },
+  "$1.routes.app.projects.$projectId.download.selectDirectoryDialogActionLabel": {
+    "description": "Text used for action button in system dialog for selecting directory to use for download.",
+    "message": "Seleccionar"
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogClose": {
+    "description": "Button text for closing the success dialog.",
+    "message": "Cerrar"
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogDescriptionObservations": {
+    "description": "Description text for success panel when downloading observations.",
+    "message": "<b>Todas las observaciones</b><br></br> han sido descargadas a tu dispositivo."
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogDescriptionObservationsWithMedia": {
+    "description": "Description text for success panel when downloading observations with media.",
+    "message": "<b>Todas las observaciones con contenido multimedia</b><br></br> se han descargado en tu dispositivo."
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogDescriptionTracks": {
+    "description": "Description text for success panel when downloading tracks.",
+    "message": "<bold> Todos los Trayectos</bold> han sido descargados a tu dispositivo."
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogTitle": {
+    "description": "Title text for success panel.",
+    "message": "¡Éxito!"
+  },
+  "$1.routes.app.projects.$projectId.download.successDialogViewFile": {
+    "description": "Button text for viewing the downloaded file in the system file manager.",
+    "message": "Abrir gestor de archivos"
+  },
   "$1.routes.app.projects.$projectId.download.tracksOptionDescription": {
     "description": "Description of tracks option.",
     "message": "Texto sólo como un archivo GeoJSON"
@@ -274,6 +430,10 @@
   "$1.routes.app.projects.$projectId.exchange.index.completeAndWaiting": {
     "description": "Text displayed when exchange is completed with currently connected devices.",
     "message": "¡Completado! Esperando a que se unan otros dispositivos."
+  },
+  "$1.routes.app.projects.$projectId.exchange.index.devicesFound": {
+    "description": "Text displayed when other devices have been found.",
+    "message": "Dispositivos encontrados."
   },
   "$1.routes.app.projects.$projectId.exchange.index.exchanging": {
     "description": "Text displayed when exchanging with other devices.",
@@ -295,6 +455,10 @@
     "description": "Text indicating no other active devices are on the project.",
     "message": "No hay otros dispositivos en este proyecto."
   },
+  "$1.routes.app.projects.$projectId.exchange.index.pageTitle": {
+    "description": "Title of exchange page.",
+    "message": "Intercambiar"
+  },
   "$1.routes.app.projects.$projectId.exchange.index.remoteArchiveConnected": {
     "description": "Text indicating that some remote archive is connected.",
     "message": "Archivo Remoto conectado"
@@ -315,9 +479,53 @@
     "description": "Text displayed when waiting for other devices to be found.",
     "message": "Esperando a dispositivos"
   },
+  "$1.routes.app.projects.$projectId.exchange.index.wifiConnected": {
+    "description": "Text displayed when Wi-Fi is connected but additional details are not available.",
+    "message": "Wi-Fi conectado"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersCategoriesSectionDeselectAll": {
+    "description": "Text for button to deselect all in categories filter section in advanced filters dialog.",
+    "message": "Deseleccionar todo"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersCategoriesSectionNotCategorizedOption": {
+    "description": "Text for category filter option for data without a matching category in advanced filters dialog.",
+    "message": "Sin categorizar"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersCategoriesSectionSelectAll": {
+    "description": "Text for button to select all in categories filter section in advanced filters dialog.",
+    "message": "Seleccionar todo"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersCategoriesSectionTitle": {
+    "description": "Title for categories filter section in advanced filters dialog.",
+    "message": "Categorías"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersDateSectionTitle": {
+    "description": "Title for date filter section in advanced filters dialog.",
+    "message": "Fecha"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersShowResults": {
+    "description": "Text for submit button to apply selected filters in advanced filters dialog.",
+    "message": "¡Mostrar {count, number} Resultados"
+  },
+  "$1.routes.app.projects.$projectId.index.advancedFiltersTitle": {
+    "description": "Title for advanced filters dialog.",
+    "message": "Filtros avanzados"
+  },
+  "$1.routes.app.projects.$projectId.index.invalidEndDateError": {
+    "description": "Text indicating invalid end date for custom date range filter.",
+    "message": "La fecha de fin debe ser posterior a la fecha de inicio."
+  },
+  "$1.routes.app.projects.$projectId.index.invalidStartDateError": {
+    "description": "Text indicating invalid start date for custom date range filter.",
+    "message": "La fecha de inicio debe ser anterior a la fecha de fin."
+  },
   "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelDescription": {
     "description": "Text for description of panel shown when no active collaborators or data exist on project.",
     "message": "Invitar dispositivos para empezar a recolectar observaciones y pistas."
+  },
+  "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelInviteLink": {
+    "description": "Text for link that navigates to invite page.",
+    "message": "Invitar dispositivo"
   },
   "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelTitle": {
     "description": "Text for title of panel shown when no active collaborators or data exist on project.",
@@ -327,6 +535,10 @@
     "description": "Text for description of panel shown when project has collaborators but no data.",
     "message": "Todas las observaciones y pistas se mostrarán aquí."
   },
+  "$1.routes.app.projects.$projectId.index.openExchangePanelLink": {
+    "description": "Text for link that navigates to exchange page.",
+    "message": "Ir a Intercambio"
+  },
   "$1.routes.app.projects.$projectId.index.openExchangePanelTitle": {
     "description": "Text for title of panel shown when project has collaborators but no data.",
     "message": "Cambiar a Recolectar Observaciones"
@@ -334,6 +546,10 @@
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.cancelButtonText": {
     "description": "Text for cancel button.",
     "message": "Cancelar"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.invalidDateError": {
+    "description": "Validation error message when specifying an invalid value for date field.",
+    "message": "Fecha no válida"
   },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.saveButtonText": {
     "description": "Text for save button.",
@@ -350,6 +566,22 @@
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-shared.fieldAnswerTrue": {
     "description": "Text displayed if a boolean field is answered with \"true\"",
     "message": "VERDADERO"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.editCategoryPanelTitle": {
+    "description": "Title for edit category panel.",
+    "message": "Cambiar categoría"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.fieldSectionClickToEdit": {
+    "description": "Text for tooltip when hovering over notes.",
+    "message": "Haz clic para editar"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.fieldSectionNoAnswer": {
+    "description": "Fallback text displayed if field has no meaningful value.",
+    "message": "Sin respuesta"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.changeCategory": {
+    "description": "Tooltip text for button to change category.",
+    "message": "Cambiar"
   },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.deleteObservationButtonText": {
     "description": "Text for delete observation button.",
@@ -391,9 +623,37 @@
     "description": "Fallback for location when observation does not have location specified.",
     "message": "Sin ubicación"
   },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.observationCategoryNameFallback": {
+    "description": "Fallback name for observation without a matching category.",
+    "message": "Sin categorizar"
+  },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.observationNotFound": {
     "description": "Text displayed when observation cannot be found.",
     "message": "No se pudo encontrar la observación con ID {docId}"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.notesSectionCancel": {
+    "description": "Text for cancel button.",
+    "message": "Cancelar"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.notesSectionEditNotes": {
+    "description": "Text for tooltip when hovering over notes.",
+    "message": "Haga clic para editar"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.notesSectionNoNotes": {
+    "description": "Text for when notes are empty.",
+    "message": "No hay notas."
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.notesSectionSave": {
+    "description": "Text for save button.",
+    "message": "Guardar"
+  },
+  "$1.routes.app.projects.$projectId.observations.$observationDocId.notesSectionTitle": {
+    "description": "Title for notes section.",
+    "message": "Notas"
+  },
+  "$1.routes.app.projects.$projectId.route.backgroundMapTabLabel": {
+    "description": "Label for background map tab link in navigation.",
+    "message": "Mapa de fondo"
   },
   "$1.routes.app.projects.$projectId.route.exchangeTabLabel": {
     "description": "Label for project exchange tab link in navigation.",
@@ -403,9 +663,57 @@
     "description": "Label for project list tab link in navigation.",
     "message": "Lista"
   },
+  "$1.routes.app.projects.$projectId.route.projectInfoCategoriesAdded": {
+    "description": "Text indicating added date of categories set in project info dialog.",
+    "message": "Añadida {date}"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoCategoriesCreated": {
+    "description": "Text indicating creation date of categories set in project info dialog.",
+    "message": "Creada {date}"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoClose": {
+    "description": "Text for button to close project info dialog.",
+    "message": "Cerrar"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoEditInfo": {
+    "description": "Text for link to edit project info in project info dialog.",
+    "message": "Editar información"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoRoleCoordinator": {
+    "description": "Indicates that user is a coordinator in project info dialog.",
+    "message": "Coordinador"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoRoleParticipant": {
+    "description": "Indicates that user is a participant in project info dialog.",
+    "message": "Participante"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoUpdateCategories": {
+    "description": "Text for button to update categories set in project info dialog.",
+    "message": "Actualizar"
+  },
+  "$1.routes.app.projects.$projectId.route.projectInfoViewTeam": {
+    "description": "Text for link to view team in project info dialog.",
+    "message": "Ver equipo"
+  },
+  "$1.routes.app.projects.$projectId.route.projectSwitcherViewAllProjects": {
+    "description": "Text for button in project switcher to navigate to all projects page.",
+    "message": "Ver todos los proyectos"
+  },
+  "$1.routes.app.projects.$projectId.route.settingsTabLabel": {
+    "description": "Label for app settings tab link in navigation.",
+    "message": "Ajustes"
+  },
+  "$1.routes.app.projects.$projectId.route.switchProjectTabLabel": {
+    "description": "Label for project switcher tab button in navigation.",
+    "message": "Cambiar proyecto"
+  },
   "$1.routes.app.projects.$projectId.route.teamTabLabel": {
     "description": "Label for project team tab link in navigation.",
     "message": "Equipo"
+  },
+  "$1.routes.app.projects.$projectId.route.unnamedProject": {
+    "description": "Fallback for when project is missing a name.",
+    "message": "Proyecto sin nombre"
   },
   "$1.routes.app.projects.$projectId.settings.info.maxProjectDescriptionLengthError": {
     "description": "Error message for project description that is too long.",
@@ -426,6 +734,10 @@
   "$1.routes.app.projects.$projectId.settings.info.projectCardColorLabel": {
     "description": "Label for the project card color selector.",
     "message": "Color de la tarjeta de proyecto"
+  },
+  "$1.routes.app.projects.$projectId.settings.info.projectDescriptionInputLabel": {
+    "description": "Label for the project description input.",
+    "message": "Breve descripción del proyecto"
   },
   "$1.routes.app.projects.$projectId.settings.info.projectNameInputLabel": {
     "description": "Label for the project name input.",
@@ -515,6 +827,14 @@
     "description": "Title of the coordinators section in the team page.",
     "message": "Persona Coordinadora"
   },
+  "$1.routes.app.projects.$projectId.team.index.inviteDevices": {
+    "description": "Text for button that initiates steps for inviting devices to project.",
+    "message": "Invitar dispositivos"
+  },
+  "$1.routes.app.projects.$projectId.team.index.membersCount": {
+    "description": "Title of the team page.",
+    "message": "{count, plural, =0 {No hay miembros} one {# miembro} other {# miembros}}"
+  },
   "$1.routes.app.projects.$projectId.team.index.navTitle": {
     "description": "Title of the team page.",
     "message": "Equipo"
@@ -595,6 +915,38 @@
     "description": "Coordinator role name.",
     "message": "Persona Coordinadora"
   },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.deviceBeingInvited": {
+    "description": "Text displaying the device and its role that it is being invited as.",
+    "message": "{name}<br></br><br></br> está siendo invitado como <br></br><br></br>{role}"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteAcceptedHeading": {
+    "description": "Heading text when invite is accepted.",
+    "message": "{name} <br></br>Se unió al proyecto"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteAcceptedNavTitle": {
+    "description": "Navigation title text when invite is accepted.",
+    "message": "Invitación aceptada"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteDeclinedDescription": {
+    "description": "Description of a declined invite.",
+    "message": "Este dispositivo ha rechazado tu invitación. No se ha unido al Proyecto."
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteDeclinedHeading": {
+    "description": "Heading text when invite is declined.",
+    "message": "{name} <br></br>Invitación rechazada"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteDeclinedNavTitle": {
+    "description": "Navigation title text when invite is declined.",
+    "message": "Invitación rechazada"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.invitePendingNavTitle": {
+    "description": "Navigation title text when invite is sent and pending.",
+    "message": "Esperando al dispositivo"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteReviewNavTitle": {
+    "description": "Navigation title text when reviewing invite before sending.",
+    "message": "Revisar invitación"
+  },
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.participant": {
     "description": "Participant role name.",
     "message": "Participante"
@@ -603,9 +955,17 @@
     "description": "Button text for sending invite.",
     "message": "Enviar invitación"
   },
+  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.timeSinceSent": {
+    "description": "Text showing time elapsed since invite was sent",
+    "message": "Invitación enviada hace {time}s"
+  },
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.waiting": {
     "description": "Text displayed while waiting for invite response.",
     "message": "Esperando a que el dispositivo acepte la invitación"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.disconnected": {
+    "description": "Text displayed when external device is disconnected.",
+    "message": "Desconectado"
   },
   "$1.routes.app.projects.$projectId.team.invite.devices.index.discoveryTroubleshootingSameNetwork": {
     "description": "Text explaining that devices need to be on same Wi-Fi network.",
@@ -626,6 +986,10 @@
   "$1.routes.app.projects.$projectId.team.invite.devices.index.navTitle": {
     "description": "Title of the device selection for invite page.",
     "message": "Seleccione un dispositivo"
+  },
+  "$1.routes.app.projects.$projectId.team.invite.devices.index.wifiConnected": {
+    "description": "Text displayed when Wi-Fi is connected but additional details are not available.",
+    "message": "Wi-Fi conectado"
   },
   "$1.routes.app.projects.$projectId.team.invite.index.controlSharing": {
     "description": "Detail about how to control data sharing.",
@@ -663,6 +1027,10 @@
     "description": "Displayed title.",
     "message": "Trayecto"
   },
+  "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.observationCategoryNameFallback": {
+    "description": "Fallback name for observation without a matching category.",
+    "message": "Sin categorizar"
+  },
   "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.observationsSectionTitle": {
     "description": "Title for the track observations section.",
     "message": "{count, plural, one {# Observación} other {# Observaciones}}"
@@ -699,21 +1067,69 @@
     "description": "Text indicating that the member device type is unspecified (displays when hovering over the icon).",
     "message": "Tipo de dispositivo no especificado"
   },
+  "$1.routes.app.route.projectInviteAccept": {
+    "description": "Button text for accepting project invite.",
+    "message": "Unirse"
+  },
+  "$1.routes.app.route.projectInviteAdditionalInvitesCount": {
+    "description": "Text displaying how many additional invites there are to address.",
+    "message": "{inviteCount, plural, one {# invitación adicional} other {# invitaciones adicionales}}…"
+  },
   "$1.routes.app.route.projectInviteDecline": {
     "description": "Button text for declining project invite.",
     "message": "Rechazar"
+  },
+  "$1.routes.app.route.projectInviteDescription": {
+    "description": "Description for invite containing role being invited as.",
+    "message": "Únete como un <b>{role, select, coordinator {coordinador} other {participante}}</b>?"
   },
   "$1.routes.app.route.projectInviteTitle": {
     "description": "Title of project invite.",
     "message": "Has sido invitado a…"
   },
+  "$1.routes.app.route.projectJoinedAdditionalInvitesCount": {
+    "description": "Text displaying how many additional invites there are to address.",
+    "message": "{inviteCount, plural, one {# invitación adicional} other {# invitaciones adicionales}}…"
+  },
+  "$1.routes.app.route.projectJoinedAdditionalInvitesWaiting": {
+    "description": "Text indicating that there are additional invites waiting to be addressed after successfully joining a project.",
+    "message": "Invitaciones adicionales esperando"
+  },
   "$1.routes.app.route.projectJoinedCloseDialog": {
     "description": "Text for button to close project joined dialog.",
     "message": "Abrir ajustes"
   },
+  "$1.routes.app.route.projectJoinedDetailsDescription": {
+    "description": "Description in invite details after successfully joining a project.",
+    "message": "{projectName} añadido."
+  },
+  "$1.routes.app.route.projectJoinedDetailsTitle": {
+    "description": "Title in invite details after successfully joining a project.",
+    "message": "¡Éxito!"
+  },
+  "$1.routes.app.route.projectJoinedNextInvite": {
+    "description": "Text for button to view next pending invite.",
+    "message": "Ver siguiente invitación"
+  },
+  "$1.routes.app.route.projectJoinedNoAdditionalInvitesWaiting": {
+    "description": "Text indicating that there are no additional invites waiting to be addressed after successfully joining a project.",
+    "message": "No hay invitaciones adicionales esperando"
+  },
+  "$1.routes.app.route.projectJoinedTitle": {
+    "description": "Title of dialog displayed when joining a project successfully.",
+    "message": "Proyecto añadido"
+  },
   "$1.routes.app.route.projectJoinedViewProject": {
     "description": "Text for button to navigate to joined project in project joined dialog.",
     "message": "Ver proyecto"
+  },
+  "$1.routes.app.settings.background-map.acceptedFileTypes": {
+    "description": "Text describing what kind of files are usable for background maps.",
+    "message": "Los tipos de archivo aceptados son .smp"
+  },
+  "$1.routes.app.settings.background-map.addedOn": {
+    "description": "Text describing what kind of files are usable for background maps.",
+    "message": "Añadido en {value}"
   },
   "$1.routes.app.settings.background-map.chooseFile": {
     "description": "Text for button to choose file.",
@@ -722,6 +1138,14 @@
   "$1.routes.app.settings.background-map.close": {
     "description": "Text displayed for closing dialogs",
     "message": "Cerrar"
+  },
+  "$1.routes.app.settings.background-map.customMapInfoError": {
+    "description": "Text displayed when info about a custom map cannot be retrieved.",
+    "message": "No se pudo obtener información del archivo del mapa personalizado. Por favor, elimínalo o elige un archivo diferente."
+  },
+  "$1.routes.app.settings.background-map.customMapInfoErrorTitle": {
+    "description": "Title text displayed when info about a custom map cannot be retrieved.",
+    "message": "Error en el archivo del mapa"
   },
   "$1.routes.app.settings.background-map.description": {
     "description": "Description of how custom background maps work.",
@@ -747,6 +1171,118 @@
     "description": "Text describing what kind of files are usable for background maps.",
     "message": "{value} MB"
   },
+  "$1.routes.app.settings.background-map.uploadCustomMapTitle": {
+    "description": "Title text displayed when no custom background map is being used.",
+    "message": "Subir un mapa de fondo personalizado"
+  },
+  "$1.routes.app.settings.index.aboutComapeoSectionTitle": {
+    "description": "Text for data and privacy section title.",
+    "message": "Acerca de CoMapeo"
+  },
+  "$1.routes.app.settings.index.aboutComapeoVersionLabel": {
+    "description": "Label for CoMapeo version.",
+    "message": "Versión de CoMapeo"
+  },
+  "$1.routes.app.settings.index.coordinateSystemDdCoordinates": {
+    "description": "Label for Decimal Degrees coordinate system option.",
+    "message": "DD (Grados decimales)"
+  },
+  "$1.routes.app.settings.index.coordinateSystemDmsCoordinates": {
+    "description": "Label for Degrees/Minutes/Seconds coordinate system option.",
+    "message": "DMS (Decimal/Minutos/Segundos)"
+  },
+  "$1.routes.app.settings.index.coordinateSystemSectionTitle": {
+    "description": "Section title for coordinate system settings.",
+    "message": "Sistema de coordenadas"
+  },
+  "$1.routes.app.settings.index.coordinateSystemUtmCoordinates": {
+    "description": "Label for Universal Transverse Mercator coordinate system option.",
+    "message": "UTM (Mercador Universal Transversal)"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyAppUsageDescription": {
+    "description": "Description of app usage metrics settings section.",
+    "message": "Comparte cómo usas CoMapeo con Awana Digital—ninguna información que compartas puede ser usada para rastrearte."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyAppUsageDetailsIdNumbers": {
+    "description": "Text describing how IDs used for app usage metrics are used and generated.",
+    "message": "Los números de identificación son codificados al azar y cambiados cada mes."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyAppUsageDetailsIpAddresses": {
+    "description": "Text describing how IP addresses are never stored.",
+    "message": "CoMapeo nunca almacena direcciones IP."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyAppUsageTitle": {
+    "description": "Title of app usage metrics settings section.",
+    "message": "Uso de la aplicación"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyDescription": {
+    "description": "Description for data and privacy section in settings page.",
+    "message": "CoMapeo respeta su privacidad y autonomía"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyDiagnosticInformationDescription": {
+    "description": "Description for diagnostic information section in settings page.",
+    "message": "La información anonimizada sobre tu dispositivo, cierres inesperados de la aplicación, errores y rendimiento ayudan a Awana Digital a mejorar la aplicación y a corregir errores."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyDiagnosticInformationOptOut": {
+    "description": "Details about opting out in diagnostic information section in settings page.",
+    "message": "Puedes optar por no compartir información de diagnóstico en cualquier momento."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyDiagnosticInformationPersonalInfo": {
+    "description": "Details about personal info in diagnostic information section in settings page.",
+    "message": "Esto nunca incluye ninguno de tus datos o información personal."
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyDiagnosticInformationTitle": {
+    "description": "Title for diagnostic information section in settings page.",
+    "message": "Información de diagnóstico"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyLearnMore": {
+    "description": "Text for link that navigates to external URL for additional information info about data and privacy.",
+    "message": "Conoce más"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyShareAppUsage": {
+    "description": "Text label for checkbox to toggle app usage sharing setting.",
+    "message": "Comparte el uso de la aplicación"
+  },
+  "$1.routes.app.settings.index.dataAndPrivacyShareDiagnosticInformation": {
+    "description": "Label for checkbox to toggle sharing of diagnostic information.",
+    "message": "Comparte información de diagnóstico"
+  },
+  "$1.routes.app.settings.index.deviceNameCancel": {
+    "description": "Label for cancel button for device name input.",
+    "message": "Cancelar"
+  },
+  "$1.routes.app.settings.index.deviceNameEdit": {
+    "description": "Button text for navigating to page to edit device name.",
+    "message": "Editar"
+  },
+  "$1.routes.app.settings.index.deviceNameMaxLengthError": {
+    "description": "Error message for device name that is too long.",
+    "message": "Demasiado largo, prueba un nombre más corto."
+  },
+  "$1.routes.app.settings.index.deviceNameMinLengthError": {
+    "description": "Error message for device name that is too short.",
+    "message": "Introduce un nombre de dispositivo"
+  },
+  "$1.routes.app.settings.index.deviceNameSave": {
+    "description": "Label for save button for device name input.",
+    "message": "Guardar"
+  },
+  "$1.routes.app.settings.index.deviceNameSectionTitle": {
+    "description": "Section title for device name settings.",
+    "message": "Nombre del dispositivo"
+  },
+  "$1.routes.app.settings.index.languageFollowSystemOptionLabel": {
+    "description": "Option label for following system preference for language.",
+    "message": "Sigue las preferencias del sistema"
+  },
+  "$1.routes.app.settings.index.languageFromSystemPreference": {
+    "description": "Label for selected language based on the system preferences.",
+    "message": "{name} (Preferencia del Sistema)"
+  },
+  "$1.routes.app.settings.index.languageSectionTitle": {
+    "description": "Section title for language settings.",
+    "message": "Idioma"
+  },
   "$1.routes.app.settings.index.title": {
     "description": "Title of the settings page.",
     "message": "Ajustes de CoMapeo"
@@ -755,9 +1291,21 @@
     "description": "Label for imperial unit system option.",
     "message": "Sistema Imperial"
   },
+  "$1.routes.app.settings.index.unitSystemImperialExamples": {
+    "description": "Displayed examples for the imperial option.",
+    "message": "Pulgadas, pies, millas"
+  },
   "$1.routes.app.settings.index.unitSystemMetric": {
     "description": "Label for metric unit system option.",
     "message": "Sistema Métrico"
+  },
+  "$1.routes.app.settings.index.unitSystemMetricExamples": {
+    "description": "Displayed examples for the metric option.",
+    "message": "Kilómetros, metros"
+  },
+  "$1.routes.app.settings.index.unitSystemSectionTitle": {
+    "description": "Section title for unit system settings.",
+    "message": "Sistema de unidades"
   },
   "$1.routes.onboarding.data-and-privacy.dataEncrypted": {
     "description": "Detail about data being fully encrypted.",
@@ -946,6 +1494,10 @@
   "$1.routes.welcome.collaborate": {
     "description": "Detail about collaborating in welcome page.",
     "message": "Colabora en proyectos"
+  },
+  "$1.routes.welcome.comapeoDesktop": {
+    "description": "Name of app displayed in welcome page.",
+    "message": "<b><orange>Co</orange>Mapeo</b> <blue>Escritorio</blue>"
   },
   "$1.routes.welcome.designedFor": {
     "description": "Detail about who app is designed for in welcome page.",
