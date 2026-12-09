@@ -94,7 +94,17 @@ function RouteComponent() {
 
 	const router = useRouter()
 
-	const { projectId, deviceId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const deviceId = Route.useParams({
+		select: (params) => {
+			return params.deviceId
+		},
+	})
 
 	const { data: ownDeviceInfo } = useOwnDeviceInfo()
 

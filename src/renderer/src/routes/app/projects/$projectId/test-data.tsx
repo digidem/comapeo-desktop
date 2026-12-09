@@ -88,7 +88,11 @@ const MIN_BOUNDED_DISTANCE_KM = 0.1
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const [notification, setNotification] = useState<{
 		type: 'success'

@@ -53,7 +53,11 @@ const onChangeSchema = v.object({ dataToDownload: DataToDownloadSchema })
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const router = useRouter()
 

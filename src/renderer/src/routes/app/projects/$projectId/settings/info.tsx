@@ -71,7 +71,11 @@ function RouteComponent() {
 
 	const router = useRouter()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const { data: projectSettings } = useProjectSettings({ projectId })
 

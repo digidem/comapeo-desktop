@@ -67,7 +67,7 @@ export default defineConfig((configEnv) => {
 				authToken: process.env.SENTRY_AUTH_TOKEN,
 				telemetry: false,
 				sourcemaps: {
-					filesToDeleteAfterUpload: ['./**/*.map'],
+					deleteSourcemapsAfterUpload: true,
 				},
 			}),
 		],
