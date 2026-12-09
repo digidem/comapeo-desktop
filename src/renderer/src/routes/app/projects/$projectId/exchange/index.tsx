@@ -101,7 +101,11 @@ export const Route = createFileRoute('/app/projects/$projectId/exchange/')({
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const syncState = useSyncState({ projectId })
 

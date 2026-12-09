@@ -84,7 +84,11 @@ export const Route = createFileRoute('/app/projects/$projectId/team/')({
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	return (
 		<Stack direction="column" sx={{ flex: 1, overflow: 'auto' }}>

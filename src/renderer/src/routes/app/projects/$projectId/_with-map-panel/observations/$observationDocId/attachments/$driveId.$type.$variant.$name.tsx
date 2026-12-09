@@ -143,7 +143,24 @@ function RouteComponent() {
 
 	const [showDeleteSuccess, setShowDeleteSuccess] = useState(false)
 
-	const { projectId, observationDocId, ...blobId } = Route.useParams()
+	const blobId = Route.useParams({
+		select: (params) => {
+			const { projectId: _, observationDocId: __, ...blobParams } = params
+			return blobParams
+		},
+	})
+
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const observationDocId = Route.useParams({
+		select: (params) => {
+			return params.observationDocId
+		},
+	})
 
 	return showDeleteSuccess ? (
 		<DeleteSuccessPanelLayout

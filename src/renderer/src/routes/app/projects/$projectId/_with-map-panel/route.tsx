@@ -197,6 +197,7 @@ function RouteAwareMapPanel({ projectId }: { projectId: string }) {
 		select: (data) => {
 			return data.todayDate
 		},
+		structuralSharing: false,
 	})
 
 	const categoriesFilterFromSearch = useSearch({
