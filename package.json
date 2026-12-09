@@ -145,7 +145,7 @@
 		"eslint-plugin-react-refresh": "0.5.8",
 		"globals": "17.15.0",
 		"husky": "9.1.7",
-		"knip": "6.54.0",
+		"knip": "6.55.0",
 		"maplibre-gl": "6.21.0",
 		"maplibrefy": "1.1.0",
 		"media-chrome": "4.19.5",
