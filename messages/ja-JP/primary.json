@@ -1,12 +1,4 @@
 {
-  "$1.components.discard-edits-dialog.cancelButton": {
-    "description": "Text for button to cancel action.",
-    "message": "取消"
-  },
-  "$1.components.discard-edits-dialog.confirmButton": {
-    "description": "Text for button to confirm discarding changes.",
-    "message": "はい、破棄します"
-  },
   "$1.components.discard-edits-dialog.title": {
     "description": "Title of dialog displayed when trying to leave page while editing observation.",
     "message": "編集を破棄しますか？"
@@ -87,22 +79,6 @@
     "description": "Title for error dialog when fatal error in backend occurs.",
     "message": "致命的エラー"
   },
-  "$1.routes.app.index.additionalProjectsSecitionTitle": {
-    "description": "Title text for the additional projects section.",
-    "message": "追加プロジェクト"
-  },
-  "$1.routes.app.index.additionalProjectsSectionDescription": {
-    "description": "Text describing sorting order of the additional projects section.",
-    "message": "直近に作成された順に並びました"
-  },
-  "$1.routes.app.index.additionalProjectsSectionShowAsGrid": {
-    "description": "Tooltip text for button to display additional projects section as a grid.",
-    "message": "グリッドとして表示"
-  },
-  "$1.routes.app.index.additionalProjectsSectionShowAsList": {
-    "description": "Tooltip text for button to display additional projects section as a list.",
-    "message": "リストとして表示"
-  },
   "$1.routes.app.index.appUsageConsentInterstitialAllowButton": {
     "description": "Text for button to allow consent for app usage metrics.",
     "message": "はい、私を数えてください"
@@ -151,29 +127,9 @@
     "description": "Title text for success state of app usage consent dialog.",
     "message": "成功！"
   },
-  "$1.routes.app.index.joinProjectCardTitle": {
-    "description": "Title card for joining a project.",
-    "message": "プロジェクトに参加"
-  },
-  "$1.routes.app.index.joinProjectDialogDescription": {
-    "description": "Description of dialog shown for joining a project.",
-    "message": "プロジェクトの招待状を受け取るには、チームと調整してください。"
-  },
-  "$1.routes.app.index.joinProjectDialogTitle": {
-    "description": "Title of dialog shown for joining a project.",
-    "message": "プロジェクトに参加"
-  },
   "$1.routes.app.index.leftProjectDialogTitle": {
     "description": "Title text for left project dialog.",
     "message": "このデバイスはプロジェクト {name}を退出しました。"
-  },
-  "$1.routes.app.index.pageTitle": {
-    "description": "Title of home page.",
-    "message": "{name}のプロジェクト"
-  },
-  "$1.routes.app.index.postOnboardingPageTitle": {
-    "description": "Title of home page after completing onboarding.",
-    "message": "{name} の準備ができました！"
   },
   "$1.routes.app.index.projectActionDialogGoBack": {
     "description": "Text for button to close project join/create dialog.",
@@ -191,10 +147,6 @@
     "description": "Error message for when project name is too short.",
     "message": "プロジェクト名を入力"
   },
-  "$1.routes.app.index.startProjectCardTitle": {
-    "description": "Title card for starting a new project.",
-    "message": "新規プロジェクトを開始"
-  },
   "$1.routes.app.index.startProjectDialogDescription": {
     "description": "Description of dialog shown for starting a project.",
     "message": "プロジェクトに名前を付けます。"
@@ -211,10 +163,6 @@
     "description": "Link text to navigate to download observations page.",
     "message": "観察記録をダウンロード"
   },
-  "$1.routes.app.projects.$projectId.-data-list.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "観察記録"
-  },
   "$1.routes.app.projects.$projectId.-data-list.trackItemTitle": {
     "description": "Title for list item that is a track.",
     "message": "トラック"
@@ -230,10 +178,6 @@
   "$1.routes.app.projects.$projectId.-map-panel.zoomToSelected": {
     "description": "Text displayed when hovering over map control for zooming to selected.",
     "message": "選択された場所にズーム"
-  },
-  "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.audioNavTitle": {
-    "description": "Title of the audio attachment page.",
-    "message": "音声録音"
   },
   "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.delete": {
     "description": "Label text for delete button",
@@ -258,14 +202,6 @@
   "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.download": {
     "description": "Label text for download button",
     "message": "ダウンロード"
-  },
-  "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.photoNavTitle": {
-    "description": "Title of the photo attachment page.",
-    "message": "写真情報"
-  },
-  "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.playerUnavailable": {
-    "description": "Alert text indicating inability to play audio attachment.",
-    "message": "プレイヤーは利用できません。プレビューするにはファイルをダウンロードしてください。"
   },
   "$1.routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.returnToObservation": {
     "description": "Button text for the successful deletion panel.",
@@ -294,30 +230,6 @@
   "$1.routes.app.projects.$projectId.download.navTitle": {
     "description": "Title of the download observations page.",
     "message": "観察記録をダウンロード"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelDescriptionObservations": {
-    "description": "Description text for success panel when downloading observations.",
-    "message": "<b>すべての観察記録</b><br></br> がお使いのデバイスにダウンロードされました。"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelDescriptionObservationsWithMedia": {
-    "description": "Description text for success panel when downloading observations with media.",
-    "message": "<b></b><br></br> のすべての観察記録がお使いのデバイスにダウンロードされました。"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelDescriptionTracks": {
-    "description": "Description text for success panel when downloading tracks.",
-    "message": "<b>すべてのトラック</b><br></br> はお使いのデバイスにダウンロードされました。"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelDone": {
-    "description": "Button text for exiting success panel.",
-    "message": "完了"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelTitle": {
-    "description": "Title text for success panel.",
-    "message": "成功！"
-  },
-  "$1.routes.app.projects.$projectId.download.successPanelViewInFileManager": {
-    "description": "Button text for viewing the downloaded file in the system file manager.",
-    "message": "ファイルマネージャーで表示"
   },
   "$1.routes.app.projects.$projectId.download.tracksOptionDescription": {
     "description": "Description of tracks option.",
@@ -359,10 +271,6 @@
     "description": "Text for description of panel shown when no active collaborators or data exist on project.",
     "message": "デバイスに観察記録やトラックの収集を開始するように招待します。"
   },
-  "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelInviteLink": {
-    "description": "Text for link that navigates to invite page.",
-    "message": "デバイスを招待"
-  },
   "$1.routes.app.projects.$projectId.index.inviteCollaboratorsPanelTitle": {
     "description": "Text for title of panel shown when no active collaborators or data exist on project.",
     "message": "コラボレーターを招待"
@@ -371,21 +279,9 @@
     "description": "Text for description of panel shown when project has collaborators but no data.",
     "message": "すべての観察記録とトラックはここにリストされます。"
   },
-  "$1.routes.app.projects.$projectId.index.openExchangePanelLink": {
-    "description": "Text for link that navigates to exchange page.",
-    "message": "取引を開く"
-  },
   "$1.routes.app.projects.$projectId.index.openExchangePanelTitle": {
     "description": "Text for title of panel shown when project has collaborators but no data.",
     "message": "観察記録の略奪と交換"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-edit-category-panel.editCategoryPanelTitle": {
-    "description": "Title for edit category panel.",
-    "message": "カテゴリの変更"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-edit-category-panel.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "観察記録"
   },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.cancelButtonText": {
     "description": "Text for cancel button.",
@@ -394,38 +290,6 @@
   "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-editors.saveButtonText": {
     "description": "Text for save button.",
     "message": "保存"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-sections.editNotesTooltip": {
-    "description": "Text for tooltip when hovering over notes.",
-    "message": "クリックして編集"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-field-sections.fieldAnswerNoAnswer": {
-    "description": "Fallback text displayed if field has no meaningful value.",
-    "message": "回答なし"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.cancelButtonText": {
-    "description": "Text for cancel button.",
-    "message": "取消"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.editNotesTooltip": {
-    "description": "Text for tooltip when hovering over notes.",
-    "message": "クリックして編集"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.noNotes": {
-    "description": "Text for when notes are empty.",
-    "message": "メモはありません。"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.saveButtonText": {
-    "description": "Text for save button.",
-    "message": "保存"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.-notes-section.title": {
-    "description": "Title for notes section.",
-    "message": "メモ"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.changeCategory": {
-    "description": "Text for button to change category.",
-    "message": "変更"
   },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.deleteObservationButtonText": {
     "description": "Text for delete observation button.",
@@ -467,17 +331,9 @@
     "description": "Fallback for location when observation does not have location specified.",
     "message": "位置情報がありません"
   },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "観察記録"
-  },
   "$1.routes.app.projects.$projectId.observations.$observationDocId.index.observationNotFound": {
     "description": "Text displayed when observation cannot be found.",
     "message": "ID {docId} の観察記録が見つかりませんでした"
-  },
-  "$1.routes.app.projects.$projectId.observations.$observationDocId.index.unableToGetDurationTime": {
-    "description": "Text displayed when the duration of an audio attachment cannot be determined.",
-    "message": "時間を取得できません。"
   },
   "$1.routes.app.projects.$projectId.route.exchangeTabLabel": {
     "description": "Label for project exchange tab link in navigation.",
@@ -490,62 +346,6 @@
   "$1.routes.app.projects.$projectId.route.teamTabLabel": {
     "description": "Label for project team tab link in navigation.",
     "message": "チーム"
-  },
-  "$1.routes.app.projects.$projectId.route.toolsTabLabel": {
-    "description": "Label for project tools tab link in navigation.",
-    "message": "ツール"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.customCategoriesExplainer": {
-    "description": "Explanation for custom categories",
-    "message": "新しいカテゴリセットファイルを以下にインポートしてカスタムカテゴリを使用します。"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.dateAdded": {
-    "description": "Text indicating the date the categories set was added.",
-    "message": "{date} を追加しました"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.dateCreated": {
-    "description": "Text indicating the date the categories set was created.",
-    "message": "作成された {date}"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.defaultCategoriesExplainer": {
-    "description": "Explanation for default categories",
-    "message": "デフォルトのカテゴリは、観察記録を即座に整理するのに役立ちます。"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.fallbackCategoriesName": {
-    "description": "Fallback displayed name when project has no category set.",
-    "message": "CoMapeo カテゴリ"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.navTitle": {
-    "description": "Title of the categories set page.",
-    "message": "カテゴリセット"
-  },
-  "$1.routes.app.projects.$projectId.settings.categories.uploadNewSet": {
-    "description": "Label for button to upload new categories set.",
-    "message": "新しいセットをアップロード"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.categoriesActionLabel": {
-    "description": "Text for action to update categories set.",
-    "message": "更新"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.fallbackCategoriesSetName": {
-    "description": "Text shown when project does not use a categories set.",
-    "message": "CoMapeo カテゴリ"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.navTitle": {
-    "description": "Title of the coordinator tools page.",
-    "message": "コーディネータツール"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.projectInfoActionLabel": {
-    "description": "Text for action to update project info.",
-    "message": "編集"
-  },
-  "$1.routes.app.projects.$projectId.settings.index.unnamedProject": {
-    "description": "Fallback for when current project is missing a name.",
-    "message": "名前のないプロジェクト"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.cancel": {
-    "description": "Label for cancel button.",
-    "message": "取消"
   },
   "$1.routes.app.projects.$projectId.settings.info.maxProjectDescriptionLengthError": {
     "description": "Error message for project description that is too long.",
@@ -567,30 +367,6 @@
     "description": "Label for the project card color selector.",
     "message": "プロジェクトカードの色"
   },
-  "$1.routes.app.projects.$projectId.settings.info.projectColorOptionBlue": {
-    "description": "Label for blue option in project color selector.",
-    "message": "青"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.projectColorOptionGreen": {
-    "description": "Label for green option in project color selector.",
-    "message": "緑"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.projectColorOptionGrey": {
-    "description": "Label for grey option in project color selector.",
-    "message": "グレー"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.projectColorOptionOrange": {
-    "description": "Label for orange option in project color selector.",
-    "message": "オレンジ"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.projectColorOptionRed": {
-    "description": "Label for grey option in project color selector.",
-    "message": "赤"
-  },
-  "$1.routes.app.projects.$projectId.settings.info.projectDescriptionInputLabel": {
-    "description": "Label for the project description input.",
-    "message": "プロジェクトの説明"
-  },
   "$1.routes.app.projects.$projectId.settings.info.projectNameInputLabel": {
     "description": "Label for the project name input.",
     "message": "Enter a name for the Project"
@@ -598,10 +374,6 @@
   "$1.routes.app.projects.$projectId.settings.info.save": {
     "description": "Label for save button.",
     "message": "保存"
-  },
-  "$1.routes.app.projects.$projectId.team.$deviceId.addedOn": {
-    "description": "Text indicating date collaborator was added to the project.",
-    "message": "{value} に追加"
   },
   "$1.routes.app.projects.$projectId.team.$deviceId.cancelButton": {
     "description": "Button text to cancel leaving project.",
@@ -679,10 +451,6 @@
     "description": "Description of the coordinators section in the team page.",
     "message": "コーディネーターは、デバイスの招待、データの編集、削除、プロジェクトの詳細の管理ができます。"
   },
-  "$1.routes.app.projects.$projectId.team.index.inviteDevice": {
-    "description": "Text for button that initiates steps for inviting device to project.",
-    "message": "デバイスを招待"
-  },
   "$1.routes.app.projects.$projectId.team.index.navTitle": {
     "description": "Title of the team page.",
     "message": "チーム"
@@ -743,33 +511,9 @@
     "description": "Text for button to add another device.",
     "message": "別のデバイスを追加"
   },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.addedOn": {
-    "description": "Text showing when device was added to project.",
-    "message": "{date, date, long} に追加"
-  },
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.cancelInvite": {
     "description": "Text for button to cancel invite.",
     "message": "招待をキャンセル"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.deviceBeingInvited": {
-    "description": "Text displaying the device and its role that it is being invited as.",
-    "message": "{name}<br></br><br></br> が <br></br><br></br>{role} として招待されています"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.invitationDeclinedDescription": {
-    "description": "Description of a declined invite.",
-    "message": "このデバイスはあなたの招待を拒否しました。彼らはプロジェクトに参加していません。"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.invitationDeclinedTitle": {
-    "description": "Title of page when invite is declined.",
-    "message": "招待が拒否されました"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.inviteAccepted": {
-    "description": "Text displayed when invite is accepted.",
-    "message": "招待が承認されました"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.navTitle": {
-    "description": "Title of the review invite page.",
-    "message": "招待状を確認"
   },
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.participant": {
     "description": "Participant role name.",
@@ -779,17 +523,9 @@
     "description": "Button text for sending invite.",
     "message": "招待を送信"
   },
-  "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.timeSinceSent": {
-    "description": "Text showing time elapsed since invite was sent",
-    "message": "{time}秒前に招待を送信しました"
-  },
   "$1.routes.app.projects.$projectId.team.invite.devices.$deviceId.send.waiting": {
     "description": "Text displayed while waiting for invite response.",
     "message": "デバイスが招待を承認するのを待っています"
-  },
-  "$1.routes.app.projects.$projectId.team.invite.devices.-shared.disconnected-indicator.disconnected": {
-    "description": "Text displayed when external device is disconnected.",
-    "message": "切断済み"
   },
   "$1.routes.app.projects.$projectId.team.invite.devices.index.discoveryTroubleshootingSameNetwork": {
     "description": "Text explaining that devices need to be on same Wi-Fi network.",
@@ -843,10 +579,6 @@
     "description": "Displayed title.",
     "message": "トラック"
   },
-  "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.observationCategoryNameFallback": {
-    "description": "Fallback name for observation without a matching category.",
-    "message": "観察記録"
-  },
   "$1.routes.app.projects.$projectId.tracks.$trackDocId.index.observationsSectionTitle": {
     "description": "Title for the track observations section.",
     "message": "{count, plural, one {# Observations} other {# Observations}}"
@@ -883,121 +615,21 @@
     "description": "Text indicating that the member device type is unspecified (displays when hovering over the icon).",
     "message": "指定されていないデバイスタイプ"
   },
-  "$1.routes.app.route.appSettingsTabLabel": {
-    "description": "Label for app settings tab link in navigation.",
-    "message": "設定"
-  },
-  "$1.routes.app.route.fallbackCategoriesSetName": {
-    "description": "Text shown when project does not use a categories set.",
-    "message": "CoMapeo カテゴリ"
-  },
-  "$1.routes.app.route.homeTabTitle": {
-    "description": "Label for home tab link in navigation.",
-    "message": "ホーム"
-  },
-  "$1.routes.app.route.projectInfoCategoriesCreated": {
-    "description": "Text indicating creation date of categories set.",
-    "message": "作成された {date}"
-  },
-  "$1.routes.app.route.projectInfoRoleParticipant": {
-    "description": "Indicates that user is a participant.",
-    "message": "参加者"
-  },
-  "$1.routes.app.route.projectInviteAccept": {
-    "description": "Button text for accepting project invite.",
-    "message": "同意する"
-  },
   "$1.routes.app.route.projectInviteDecline": {
     "description": "Button text for declining project invite.",
     "message": "同意しない"
-  },
-  "$1.routes.app.route.projectJoinedTitle": {
-    "description": "Title of dialog displayed when joining a project successfully.",
-    "message": "プロジェクト {name} に参加しました。"
   },
   "$1.routes.app.route.projectJoinedViewProject": {
     "description": "Text for button to navigate to joined project in project joined dialog.",
     "message": "プロジェクトを表示"
   },
-  "$1.routes.app.route.unnamedProject": {
-    "description": "Fallback for when project is missing a name.",
-    "message": "名前のないプロジェクト"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.appUsageDescription": {
-    "description": "Description of app usage metrics settings section.",
-    "message": "CoMapeoの使い方をAwana Digitalと共有しましょう — あなたが共有する情報はあなたを追跡するために使用することはできません。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.appUsageDetailsIdNumbers": {
-    "description": "Text describing how IDs used for app usage metrics are used and generated.",
-    "message": "ID番号はランダムにスクランブルされ、毎月変更されます。ID番号はランダムにスクランブルされ、毎月変更されます。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.appUsageDetailsIpAddresses": {
-    "description": "Text describing how IP addresses are never stored.",
-    "message": "CoMapeoはIPアドレスを決して保存しません。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.appUsageTitle": {
-    "description": "Title of app usage metrics settings section.",
-    "message": "アプリの使用状況"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.description": {
-    "description": "Description for data and privacy section in settings page.",
-    "message": "CoMapeoはあなたのプライバシーと自律性を尊重します"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.diagnosticInformationDescription": {
-    "description": "Description for diagnostic information section in settings page.",
-    "message": "デバイスに関する匿名化された情報、アプリのクラッシュ、エラー、パフォーマンスは、Awana Digitalがアプリを改善し、エラーを修正するのに役立ちます。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.diagnosticInformationOptOut": {
-    "description": "Details about opting out in diagnostic information section in settings page.",
-    "message": "診断情報の共有をいつでもオプトアウトすることができます。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.diagnosticInformationPersonalInfo": {
-    "description": "Details about personal info in diagnostic information section in settings page.",
-    "message": "これには、お客様のデータや個人情報は一切含まれません。"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.diagnosticInformationTitle": {
-    "description": "Title for diagnostic information section in settings page.",
-    "message": "診断情報"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.learnMore": {
-    "description": "Text for link that navigates to external URL for additional information info about data and privacy.",
-    "message": "もっと詳しく"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.shareAppUsage": {
-    "description": "Text label for checkbox to toggle app usage sharing setting.",
-    "message": "アプリの使用状況を共有"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.shareDiagnosticInformation": {
-    "description": "Label for checkbox to toggle sharing of diagnostic information.",
-    "message": "診断情報を共有"
-  },
-  "$1.routes.app.settings.-data-and-privacy-section.title": {
-    "description": "Title for data and privacy section in settings page.",
-    "message": "データ & プライバシー"
-  },
-  "$1.routes.app.settings.background-map.acceptedFileTypes": {
-    "description": "Text describing what kind of files are usable for background maps.",
-    "message": "受け入れられるファイルの種類は .smp です"
-  },
   "$1.routes.app.settings.background-map.chooseFile": {
     "description": "Text for button to choose file.",
     "message": "ファイルを選択"
   },
-  "$1.routes.app.settings.background-map.customMapInfoError": {
-    "description": "Text displayed when info about a custom map cannot be retrieved.",
-    "message": "ファイルからカスタムマップ情報を取得できませんでした。削除するか、別のファイルを選択してください。"
-  },
-  "$1.routes.app.settings.background-map.dateAdded": {
-    "description": "Column label text for date added.",
-    "message": "追加日"
-  },
   "$1.routes.app.settings.background-map.description": {
     "description": "Description of how custom background maps work.",
     "message": "カスタムバックグラウンドマップは、このデバイスでのみオフラインで表示できます。"
-  },
-  "$1.routes.app.settings.background-map.mapNameColumnLabel": {
-    "description": "Column label text for map name.",
-    "message": "地図名"
   },
   "$1.routes.app.settings.background-map.mapUpdateSuccessDescription": {
     "description": "Description text for dialog when updating map successfully.",
@@ -1011,89 +643,9 @@
     "description": "Text for button to remove map",
     "message": "地図を削除"
   },
-  "$1.routes.app.settings.comapeoSettingsBreadCrumbLink": {
-    "description": "Text for breadcrumb link to go to main CoMapeo settings page when viewing nested settings page.",
-    "message": "CoMapeoの設定"
-  },
-  "$1.routes.app.settings.coordinate-system.ddOptionLabel": {
-    "description": "Label for the decimal degrees option.",
-    "message": "DD (小数点以下)"
-  },
-  "$1.routes.app.settings.coordinate-system.dmsOptionLabel": {
-    "description": "Label for the degrees/minutes/seconds option.",
-    "message": "DMS (小数点/分/秒)"
-  },
-  "$1.routes.app.settings.coordinate-system.title": {
-    "description": "Title of the coordinate system settings page.",
-    "message": "座標系"
-  },
-  "$1.routes.app.settings.device-name.cancel": {
-    "description": "Label for cancel button.",
-    "message": "取消"
-  },
-  "$1.routes.app.settings.device-name.inputLabel": {
-    "description": "Label for the device name input.",
-    "message": "端末名"
-  },
-  "$1.routes.app.settings.device-name.maxLengthError": {
-    "description": "Error message for device name that is too long.",
-    "message": "長すぎます。短い名前を入力してください。"
-  },
-  "$1.routes.app.settings.device-name.minLengthError": {
-    "description": "Error message for device name that is too short.",
-    "message": "デバイス名を入力してください"
-  },
-  "$1.routes.app.settings.device-name.navTitle": {
-    "description": "Title of the device name settings page.",
-    "message": "端末名"
-  },
-  "$1.routes.app.settings.device-name.save": {
-    "description": "Label for save button.",
-    "message": "保存"
-  },
-  "$1.routes.app.settings.index.aboutCoMapeoVersionLabel": {
-    "description": "Label for CoMapeo version",
-    "message": "CoMapeo バージョン"
-  },
-  "$1.routes.app.settings.index.customBackground": {
-    "description": "Placeholder name of custom background map if name cannot be retrieved.",
-    "message": "カスタム背景"
-  },
-  "$1.routes.app.settings.index.defaultBackground": {
-    "description": "Name of the background map used if a custom one is not set.",
-    "message": "デフォルトの背景"
-  },
-  "$1.routes.app.settings.index.editDeviceName": {
-    "description": "Button text for navigating to page to edit device name.",
-    "message": "編集"
-  },
-  "$1.routes.app.settings.index.languageFromSystemPreference": {
-    "description": "Label for selected language based on the system preferences.",
-    "message": "{name} (システム環境設定)"
-  },
-  "$1.routes.app.settings.index.sectionTitleAboutCoMapeo": {
-    "description": "Text for data and privacy section title",
-    "message": "CoMapeoについて"
-  },
-  "$1.routes.app.settings.index.sectionTitleGeneral": {
-    "description": "Text for general settings section title",
-    "message": "全般"
-  },
   "$1.routes.app.settings.index.title": {
     "description": "Title of the settings page.",
     "message": "CoMapeoの設定"
-  },
-  "$1.routes.app.settings.index.utmCoordinates": {
-    "description": "Label for Universal Transverse Mercator coordinate system.",
-    "message": "UTM座標"
-  },
-  "$1.routes.app.settings.language.followSystemOptionLabel": {
-    "description": "Option label for following system preference for language.",
-    "message": "システム設定に従ってください"
-  },
-  "$1.routes.app.settings.language.title": {
-    "description": "Title of the language settings page.",
-    "message": "言語"
   },
   "$1.routes.onboarding.data-and-privacy.dataEncrypted": {
     "description": "Detail about data being fully encrypted.",

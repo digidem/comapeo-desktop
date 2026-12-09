@@ -7,6 +7,78 @@
     "description": "Label for stack trace section",
     "message": "Traza de la pila"
   },
+  "intl.date-pickers.calendarViewCalendarSwitchingButtonAriaLabel": {
+    "description": "Accessible label for button to switch from calendar view to year view in date picker.",
+    "message": "la vista del calendario está abierta, cambiar a la vista del año"
+  },
+  "intl.date-pickers.calendarViewYearSwitchingButtonAriaLabel": {
+    "description": "Accessible label for button to switch from year view to calendar view in date picker.",
+    "message": "vista del año está abierta, cambiar a vista de calendario"
+  },
+  "intl.date-pickers.day": {
+    "description": "Name of the day view in date picker.",
+    "message": "Día"
+  },
+  "intl.date-pickers.empty": {
+    "description": "Label for empty state in date picker.",
+    "message": "Vaciar"
+  },
+  "intl.date-pickers.fieldClearLabel": {
+    "description": "Accessible label for button to clear the date picker input.",
+    "message": "Limpiar"
+  },
+  "intl.date-pickers.hours": {
+    "description": "Name of the hours view in date picker.",
+    "message": "Horas"
+  },
+  "intl.date-pickers.meridiem": {
+    "description": "Name of the meridiem view in date picker.",
+    "message": "Meridiem"
+  },
+  "intl.date-pickers.minutes": {
+    "description": "Name of the minutes view in date picker.",
+    "message": "Minutos"
+  },
+  "intl.date-pickers.month": {
+    "description": "Name of the month view in date picker.",
+    "message": "Mes"
+  },
+  "intl.date-pickers.nextMonth": {
+    "description": "Accessible label for button to navigate to next month in date picker calendar view.",
+    "message": "Mes siguiente"
+  },
+  "intl.date-pickers.openDatePickerDialogue": {
+    "description": "Accessible label for open date picker dialogue in date picker.",
+    "message": "Elegir fecha"
+  },
+  "intl.date-pickers.openDatePickerDialogueSelected": {
+    "description": "Accessible label for open date picker dialogue with selected date in date picker.",
+    "message": "Elige la fecha, la fecha seleccionada es {formattedDate}"
+  },
+  "intl.date-pickers.openNextView": {
+    "description": "Accessible label for button to open next view in date picker.",
+    "message": "Abrir siguiente vista"
+  },
+  "intl.date-pickers.openPreviousView": {
+    "description": "Accessible label for button to open previous view in date picker.",
+    "message": "Abrir vista anterior"
+  },
+  "intl.date-pickers.previousMonth": {
+    "description": "Accessible label for button to navigate to previous month in date picker calendar view.",
+    "message": "Mes anterior"
+  },
+  "intl.date-pickers.seconds": {
+    "description": "Name of the seconds view in date picker.",
+    "message": "Segundos"
+  },
+  "intl.date-pickers.weekDay": {
+    "description": "Name of the week day view in date picker.",
+    "message": "Día de la semana"
+  },
+  "intl.date-pickers.year": {
+    "description": "Name of the year view in date picker.",
+    "message": "Año"
+  },
   "main.app.contextMenuInspectElement": {
     "description": "Context menu item label for inspecting an element",
     "message": "Inspeccionar"
@@ -23,6 +95,10 @@
     "description": "Character count for project name input.",
     "message": "{count}/{max}"
   },
+  "routes.app.projects.$projectId.-data-list.categoriesFilterCategoryIconAlt": {
+    "description": "Alt text for icon image displayed for category (used for accessibility tools).",
+    "message": "Icono para la categoría {name}"
+  },
   "routes.app.projects.$projectId.-data-list.categoryIconAlt": {
     "description": "Alt text for icon image displayed for category (used for accessibility tools).",
     "message": "Icono para la categoría {name}"
@@ -31,53 +107,165 @@
     "description": "Alt text for icon image displayed for category (used for accessibility tools).",
     "message": "Icono para la categoría {name}"
   },
+  "routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.audioNavTitle": {
+    "description": "Title of the audio attachment page.",
+    "message": "Grabación de audio"
+  },
+  "routes.app.projects.$projectId.attachments.$driveId.$type.$variant.$name.photoNavTitle": {
+    "description": "Title of the photo attachment page.",
+    "message": "Información de la foto"
+  },
   "routes.app.projects.$projectId.download.downloadOptionsAccessibleLabel": {
     "description": "Accessible label of download options form input.",
     "message": "Datos a descargar"
   },
-  "routes.app.projects.$projectId.observations.$observationDocId.-edit-category-panel.categoryIconAlt": {
+  "routes.app.projects.$projectId.index.advancedFiltersCategoryIconAlt": {
     "description": "Alt text for icon image displayed for category (used for accessibility tools).",
     "message": "Icono para la categoría {name}"
   },
-  "routes.app.projects.$projectId.observations.$observationDocId.-edit-category-panel.closePanelAccessibleLabel": {
-    "description": "Accessible label for button to close panel.",
-    "message": "Cerrar."
+  "routes.app.projects.$projectId.index.advancedFiltersCloseAccessibleLabel": {
+    "description": "Accessible label for button to close advanced filters dialog.",
+    "message": "Cerrar"
   },
-  "routes.app.projects.$projectId.observations.$observationDocId.-notes-section.accessibleNotesInputLabel": {
-    "description": "Accessible label for notes input field.",
-    "message": "Notas"
+  "routes.app.projects.$projectId.index.advancedFiltersDateEndLabel": {
+    "description": "Label for end date input in advanced filters dialog.",
+    "message": "Fecha Final"
+  },
+  "routes.app.projects.$projectId.index.advancedFiltersDateStartLabel": {
+    "description": "Label for start date input in advanced filters dialog.",
+    "message": "Fecha de inicio"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.editCategoryPanelCategoryIconAltText": {
+    "description": "Accessible text for icon image displayed for category (used for accessibility tools).",
+    "message": "Icono para la categoría {name}"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.editCategoryPanelCloseAccessibleLabel": {
+    "description": "Accessible label for button to close edit category panel.",
+    "message": "Cerrar."
   },
   "routes.app.projects.$projectId.observations.$observationDocId.index.categoryIconAlt": {
     "description": "Alt text for icon image displayed for category (used for accessibility tools).",
     "message": "Icono para la categoría {name}"
   },
-  "routes.app.projects.$projectId.route.appNavigationAccesibleLabel": {
-    "description": "Accessible label for app-wide navigation bar.",
-    "message": "Navegación"
+  "routes.app.projects.$projectId.observations.$observationDocId.index.locationAccuracyFeet": {
+    "description": "Displayed accuracy for observation location in feet.",
+    "message": "± {value} pies"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.locationAccuracyMeters": {
+    "description": "Displayed accuracy for observation location in meters.",
+    "message": "± {value} m"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeAccuracyFeet": {
+    "description": "Displayed altitude accuracy for observation in feet.",
+    "message": "± {value} pies"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeAccuracyLabel": {
+    "description": "Label for observation metadata altitude accuracy.",
+    "message": "Precisión de altitud"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeAccuracyMeters": {
+    "description": "Displayed altitude accuracy for observation in meters.",
+    "message": "± {value} m"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeFeet": {
+    "description": "Displayed altitude for observation metadata in feet.",
+    "message": "± {value} ft"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeLabel": {
+    "description": "Label for observation metadata altitude.",
+    "message": "Altitud"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataAltitudeMeters": {
+    "description": "Displayed altitude for observation metadata in meters.",
+    "message": "± {value} m"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataCoordinate": {
+    "description": "Displayed coordinate (latitude or longitude) for observation metadata.",
+    "message": "{value}°"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataLatitudeLabel": {
+    "description": "Label for observation metadata latitude.",
+    "message": "Latitud"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataLocationAccuracyFeet": {
+    "description": "Displayed location accuracy for observation metadata in feet.",
+    "message": "± {value} pies"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataLocationAccuracyLabel": {
+    "description": "Label for observation metadata location accuracy.",
+    "message": "Precisión"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataLocationAccuracyMeters": {
+    "description": "Displayed location accuracy for observation metadata in meters.",
+    "message": "± {value} m"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataLongitudeLabel": {
+    "description": "Label for observation metadata longitude.",
+    "message": "Longitud"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataSpeedFeet": {
+    "description": "Displayed speed for observation in feet per second.",
+    "message": "{value} ft/s"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataSpeedLabel": {
+    "description": "Label for observation metadata speed.",
+    "message": "Velocidad"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.index.observationMetadataSpeedMeters": {
+    "description": "Displayed speed for observation in meters per second.",
+    "message": "{value} m/s"
+  },
+  "routes.app.projects.$projectId.observations.$observationDocId.notesSectionAccessibleNotesInputLabel": {
+    "description": "Accessible label for notes input field.",
+    "message": "Notas"
+  },
+  "routes.app.projects.$projectId.route.fallbackCategoriesSetName": {
+    "description": "Text shown when project does not use a categories set in project info dialog.",
+    "message": "Categorías de CoMapeo"
+  },
+  "routes.app.projects.$projectId.route.projectInfoTabAccessibleLabel": {
+    "description": "Accessible label for project info tab button in navigation.",
+    "message": "Información del proyecto para {name}"
   },
   "routes.app.projects.$projectId.route.projectNavigationAccessibleLabel": {
     "description": "Accessible label for project-specific navigation bar.",
     "message": "Navegación del proyecto"
   },
+  "routes.app.projects.$projectId.route.projectSwitcherCardLinkAccessibleLabel": {
+    "description": "Accessible label for link in project switcher that navigates to project when clicked.",
+    "message": "Ir al proyecto {name}."
+  },
   "routes.app.projects.$projectId.route.testDataTabLabel": {
     "description": "Label for project test data tab link in navigation.",
     "message": "Probar datos"
   },
-  "routes.app.projects.$projectId.settings.categories.goBackAccessibleLabel": {
-    "description": "Accessible label for back button.",
-    "message": "Regresar."
-  },
-  "routes.app.projects.$projectId.settings.index.categoriesLinkAccessibleLabel": {
-    "description": "Accessible label for link item that navigates to project info settings page.",
-    "message": "Ir a la configuración de categorías."
-  },
-  "routes.app.projects.$projectId.settings.index.projectSettingsLinkAccessibleLabel": {
-    "description": "Accessible label for link item that navigates to project info settings page.",
-    "message": "Ir a la configuración de información del proyecto."
-  },
   "routes.app.projects.$projectId.settings.info.goBackAccessibleLabel": {
     "description": "Accessible label for back button.",
     "message": "Regresar."
+  },
+  "routes.app.projects.$projectId.settings.info.projectColorOptionBlue": {
+    "description": "Label for blue option in project color selector.",
+    "message": "Azul"
+  },
+  "routes.app.projects.$projectId.settings.info.projectColorOptionGreen": {
+    "description": "Label for green option in project color selector.",
+    "message": "Verde"
+  },
+  "routes.app.projects.$projectId.settings.info.projectColorOptionGrey": {
+    "description": "Label for grey option in project color selector.",
+    "message": "Gris"
+  },
+  "routes.app.projects.$projectId.settings.info.projectColorOptionOrange": {
+    "description": "Label for orange option in project color selector.",
+    "message": "Naranja"
+  },
+  "routes.app.projects.$projectId.settings.info.projectColorOptionRed": {
+    "description": "Label for grey option in project color selector.",
+    "message": "Rojo"
+  },
+  "routes.app.projects.$projectId.team.$deviceId.addedOn": {
+    "description": "Text indicating date collaborator was added to the project.",
+    "message": "Añadido en {value}"
   },
   "routes.app.projects.$projectId.team.$deviceId.goBackAccessibleLabel": {
     "description": "Accessible label for back button.",
@@ -86,6 +274,10 @@
   "routes.app.projects.$projectId.team.index.memberLinkAccessibleLabel": {
     "description": "Accessible label for link that navigates to member details.",
     "message": "Ver miembro {name}."
+  },
+  "routes.app.projects.$projectId.team.invite.devices.$deviceId.send.addedOn": {
+    "description": "Text showing when device was added to project.",
+    "message": "Añadido en {value}"
   },
   "routes.app.projects.$projectId.team.invite.devices.index.goBackAccessibleLabel": {
     "description": "Accessible label for back button",
@@ -99,111 +291,103 @@
     "description": "Alt text for icon image displayed for category (used for accessibility tools).",
     "message": "Icono para la categoría {name}"
   },
-  "routes.app.route.accessibleLabelGoTo": {
-    "description": "Accessible label for button that navigates to project when clicked.",
-    "message": "Ir al proyecto {name}."
-  },
-  "routes.app.route.accessibleLabelShowProjectInfo": {
-    "description": "Accessible label for button that shows project info when clicked.",
-    "message": "Mostrar información para el proyecto {name}."
-  },
   "routes.app.route.projectCardLinkAccessibleLabel": {
     "description": "Accessible label for link that navigates to project when clicked.",
     "message": "Ir al proyecto {name}."
   },
-  "routes.app.settings.breadCrumbAccessibleLabel": {
-    "description": "Accessible label for breadcrumb navigation when viewing nested settings page.",
-    "message": "migas de pan"
+  "routes.app.settings.background-map.goBackAccessibleLabel": {
+    "description": "Accessible label for back button.",
+    "message": "Regresar."
   },
   "routes.app.settings.device-name.characterCount": {
     "description": "Displays number of characters in input out of the maximum allowed characters.",
     "message": "{count}/{max}"
   },
-  "routes.app.settings.goBackAccessibleLabel": {
-    "description": "Accessible label for back button",
-    "message": "Regresar."
-  },
-  "routes.app.settings.index.backgroundMapSettingsAccessibleLabel": {
-    "description": "Accessible label for link item that navigates to background map settings page.",
-    "message": "Ir a la configuración del mapa de fondo."
-  },
-  "routes.app.settings.index.coordinateSystemSettingsAccessibleLabel": {
-    "description": "Accessible label for link item that navigates to coordinate system settings page.",
-    "message": "Ir a la configuración del sistema de coordenadas."
+  "routes.app.settings.index.deviceNameCharacterCount": {
+    "description": "Displays number of characters in device name input out of the maximum allowed characters.",
+    "message": "{count}/{max}"
   },
   "routes.app.settings.index.deviceNameSettingsAccessibleLabel": {
     "description": "Accessible label for link item that navigates to device name settings page.",
     "message": "Ir a la configuración del nombre del dispositivo."
   },
+  "routes.app.settings.index.goBackAccessibleLabel": {
+    "description": "Accessible label for back button.",
+    "message": "Regresar."
+  },
   "routes.app.settings.index.languageSettingsAccessibleLabel": {
     "description": "Accessible label for link item that navigates to language settings page.",
     "message": "Ir a la configuración de idioma."
+  },
+  "routes.app.settings.index.testDataOptionLabel": {
+    "description": "Label for option to enable test data.",
+    "message": "Habilitar datos de prueba"
+  },
+  "routes.app.settings.index.testingSectionTitle": {
+    "description": "Text for testing section title.",
+    "message": "Probando"
   },
   "routes.app.settings.index.unitSystemSettingsAccessibleLabel": {
     "description": "Accessible label for link item that navigates to unit system settings page.",
     "message": "Ir a la configuración del sistema de coordenadas."
   },
-  "routes.app.settings_.test-data.boundedDistanceLabel": {
+  "routes.app.settings.test-data.boundedDistanceLabel": {
     "description": "Label for the bounded distance input.",
     "message": "Distancia máxima límite (kilómetros)"
   },
-  "routes.app.settings_.test-data.cancel": {
-    "description": "Label for cancel button.",
-    "message": "Cancelar"
-  },
-  "routes.app.settings_.test-data.coordinatesSelectionHint": {
+  "routes.app.settings.test-data.coordinatesSelectionHint": {
     "description": "Instructions displayed for coordinates selection inputs.",
-    "message": "Establezca las coordenadas haciendo clic en el mapa o arrastrando el marcador de ubicación."
+    "message": "Establece las coordenadas haciendo clic en el mapa o arrastrando el marcador de ubicación."
   },
-  "routes.app.settings_.test-data.create": {
+  "routes.app.settings.test-data.create": {
     "description": "Label for create button.",
-    "message": "Crear proyecto"
+    "message": "Crear"
   },
-  "routes.app.settings_.test-data.createTrack": {
+  "routes.app.settings.test-data.createTrack": {
     "description": "Label for toggle to create track when creating test data.",
-    "message": "Crear pista"
+    "message": "Crear trayecto"
   },
-  "routes.app.settings_.test-data.invalidBoundedDistanceFormat": {
+  "routes.app.settings.test-data.invalidBoundedDistanceFormat": {
     "description": "Error message for when bounded distance is not an decimal.",
     "message": "Debe ser un decimal"
   },
-  "routes.app.settings_.test-data.invalidObservationCountFormat": {
+  "routes.app.settings.test-data.invalidObservationCountFormat": {
     "description": "Error message for when observation count is not an integer.",
-    "message": "Debe ser un entero"
+    "message": "Debe ser un número entero"
   },
-  "routes.app.settings_.test-data.maxObservationCountError": {
+  "routes.app.settings.test-data.maxObservationCountError": {
     "description": "Error message for when observation count is too large",
     "message": "No puede ser mayor que {value}"
   },
-  "routes.app.settings_.test-data.minBoundedDistanceError": {
+  "routes.app.settings.test-data.minBoundedDistanceError": {
     "description": "Error message for when bounded distance is too small",
     "message": "Debe ser mayor que {value} kilómetros"
   },
-  "routes.app.settings_.test-data.minObservationCountError": {
+  "routes.app.settings.test-data.minObservationCountError": {
     "description": "Error message for when observation count is too small",
     "message": "Debe ser mayor que {value}"
   },
-  "routes.app.settings_.test-data.navTitle": {
+  "routes.app.settings.test-data.navTitle": {
     "description": "Title of test data page.",
     "message": "Crear datos de prueba"
   },
-  "routes.app.settings_.test-data.observationCountHelperText": {
+  "routes.app.settings.test-data.observationCountHelperText": {
     "description": "Helper text for observation count input.",
     "message": "Entre {min} y {max}"
   },
-  "routes.app.settings_.test-data.observationCountLabel": {
+  "routes.app.settings.test-data.observationCountLabel": {
     "description": "Label for the observation count input.",
     "message": "Número de observaciones"
   },
-  "routes.app.settings_.test-data.observationCreateSuccess": {
+  "routes.app.settings.test-data.observationCreateSuccess": {
     "description": "Message displayed when observation creation succeeds.",
     "message": "¡Creado {count, plural, one {# observación} other {# observaciones}}."
   },
-  "routes.app.settings_.test-data.requiredError": {
+  "routes.app.settings.test-data.requiredError": {
     "description": "Error message for when required input is empty.",
     "message": "Requerido"
   },
-  "routes.app.settings_.test-data.trackCreateSuccess": {
+  "routes.app.settings.test-data.trackCreateSuccess": {
     "description": "Message displayed when track creation succeeds.",
     "message": "¡Creado {count, plural, one {# pista} other {# pistas}}."
   },
