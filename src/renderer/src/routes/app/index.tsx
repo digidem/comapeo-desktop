@@ -105,10 +105,16 @@ function RouteComponent() {
 	const { data: projects } = useManyProjects()
 
 	const showCreateProjectDialog = Route.useSearch({
-		select: (values) => values.projectAction === 'create',
+		select: (values) => {
+			return values.projectAction === 'create'
+		},
 	})
 
-	const fromFlow = Route.useSearch({ select: (values) => values.fromFlow })
+	const fromFlow = Route.useSearch({
+		select: (values) => {
+			return values.fromFlow
+		},
+	})
 
 	const { data: onboardedAt } = useSuspenseQuery(getOnboardedAtQueryOptions())
 

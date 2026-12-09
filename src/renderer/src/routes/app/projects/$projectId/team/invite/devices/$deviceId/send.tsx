@@ -83,9 +83,23 @@ const SEND_INVITE_GLOBAL_MUTATIONS_KEY = createGlobalMutationsKey([
 ])
 
 function RouteComponent() {
-	const { projectId, deviceId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
-	const { role } = Route.useSearch()
+	const deviceId = Route.useParams({
+		select: (params) => {
+			return params.deviceId
+		},
+	})
+
+	const role = Route.useSearch({
+		select: (search) => {
+			return search.role
+		},
+	})
 
 	const _sendInvite = useSendInvite({ projectId })
 	const sendInvite = useMutation({
@@ -212,11 +226,29 @@ function ReviewInvitation({ onSendInvite }: { onSendInvite: () => void }) {
 
 	const router = useRouter()
 
-	const { peerOnLoad } = Route.useRouteContext()
+	const peerOnLoad = Route.useRouteContext({
+		select: (context) => {
+			return context.peerOnLoad
+		},
+	})
 
-	const { projectId, deviceId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
-	const { role } = Route.useSearch()
+	const deviceId = Route.useParams({
+		select: (params) => {
+			return params.deviceId
+		},
+	})
+
+	const role = Route.useSearch({
+		select: (search) => {
+			return search.role
+		},
+	})
 
 	const updatedPeer = useLocalPeersState((peers) => {
 		return peers.find((p) => p.deviceId === deviceId)
@@ -437,7 +469,11 @@ function InviteDeclined({
 
 	const router = useRouter()
 
-	const { peerOnLoad } = Route.useRouteContext()
+	const peerOnLoad = Route.useRouteContext({
+		select: (context) => {
+			return context.peerOnLoad
+		},
+	})
 
 	const updatedPeer = useLocalPeersState((peers) => {
 		return peers.find((p) => p.deviceId === deviceId)

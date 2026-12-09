@@ -83,7 +83,7 @@ jobs:
           ref: ${{ env.BUILD_SHA }}
 
       - name: Set up Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -186,7 +186,7 @@ jobs:
 
           # Install SignTool and Artifact Signing dlib package
           ## https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools
-          nuget install Microsoft.Windows.SDK.BuildTools -ExcludeVersion -Version 10.0.28000.2957 -OutputDirectory "$output_dir"
+          nuget install Microsoft.Windows.SDK.BuildTools -ExcludeVersion -Version 10.0.28000.3231 -OutputDirectory "$output_dir"
           ## https://www.nuget.org/packages/Microsoft.ArtifactSigning.Client
           nuget install Microsoft.ArtifactSigning.Client -ExcludeVersion -Version 1.0.151 -OutputDirectory "$output_dir"
 

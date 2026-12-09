@@ -221,7 +221,17 @@ function RouteComponent() {
 		| { name: 'delete-observation-success' }
 	>({ name: 'observation-details', showCategoryEditSuccess: false })
 
-	const { projectId, observationDocId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const observationDocId = Route.useParams({
+		select: (params) => {
+			return params.observationDocId
+		},
+	})
 
 	const fromTrackDocId = Route.useSearch({
 		select: (state) => {
