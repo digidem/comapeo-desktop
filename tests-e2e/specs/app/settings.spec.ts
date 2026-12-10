@@ -55,7 +55,7 @@ test('index', async ({ appInfo, userParams }) => {
 				.locator('section')
 				.filter({ has: page.locator('h2') })
 
-			await expect(settingsSections).toHaveCount(6)
+			await expect(settingsSections).toHaveCount(7)
 
 			await expect(
 				settingsSections
@@ -92,6 +92,12 @@ test('index', async ({ appInfo, userParams }) => {
 				settingsSections
 					.nth(5)
 					.getByRole('heading', { name: 'About CoMapeo', exact: true }),
+			).toBeVisible()
+
+			await expect(
+				settingsSections
+					.nth(6)
+					.getByRole('heading', { name: 'Testing', exact: true }),
 			).toBeVisible()
 
 			/// About CoMapeo section
@@ -231,13 +237,13 @@ test('device name', async ({ appInfo, userParams }) => {
 
 			await expect(
 				discardEditsDialog.getByRole('button', {
-					name: 'Cancel',
+					name: 'Keep Editing',
 					exact: true,
 				}),
 			).toBeVisible()
 
 			await discardEditsDialog
-				.getByRole('button', { name: 'Yes, Discard', exact: true })
+				.getByRole('button', { name: 'Discard & Continue', exact: true })
 				.click()
 
 			await page
@@ -262,6 +268,20 @@ test('device name', async ({ appInfo, userParams }) => {
 				.click()
 
 			await expect(deviceNameInput).toHaveValue(updatedUserParams.deviceName)
+
+			/// Covers regression case where attempting to leave page after editing and saving device name
+			/// causes the discard edits dialog to unexpectedly appear.
+			await main
+				.locator('header')
+				.getByRole('button', { name: 'Go back.', exact: true })
+				.click()
+
+			await expect(
+				page.getByRole('dialog').getByRole('heading', {
+					name: 'Discard Edits?',
+					exact: true,
+				}),
+			).not.toBeVisible()
 		}
 	} finally {
 		// 3. Cleanup
@@ -347,7 +367,7 @@ test('language', async ({ appInfo, userParams }) => {
 				const baseTag = languageCode.split('-')[0]!
 
 				const { nativeName } =
-					allLanguages[baseTag as keyof typeof allLanguages]!
+					allLanguages[baseTag as keyof typeof allLanguages]
 
 				const option = languagesMenuOptions.filter({
 					hasNotText: 'Follow System Preference',
@@ -866,6 +886,128 @@ test('data and privacy section', async ({ appInfo, userParams }) => {
 			await expect(appUsageCheckbox).toHaveJSProperty('checked', true)
 			await appUsageCheckbox.click()
 			await expect(appUsageCheckbox).toHaveJSProperty('checked', false)
+		}
+	} finally {
+		// 3. Cleanup
+		await electronApp.close()
+		cleanup()
+	}
+})
+
+test('testing section', async ({ appInfo, projectParams, userParams }) => {
+	const { launchApp, cleanup } = await setup()
+	const electronApp = await launchApp({ appInfo })
+
+	try {
+		const page = await electronApp.firstWindow()
+
+		// 1. Setup
+		await simulateOnboarding({
+			page,
+			deviceName: userParams.deviceName,
+		})
+
+		await simulateCreateProject({
+			page,
+			projectName: projectParams.projectName,
+		})
+
+		await page
+			.getByRole('link', { name: 'CoMapeo Settings', exact: true })
+			.click()
+
+		// 2. Main tests
+		const main = page.getByRole('main')
+
+		const testingSection = main.locator('section').filter({
+			has: page.getByRole('heading', { name: 'Testing', exact: true }),
+		})
+
+		const enableTestDataCheckbox = testingSection.getByRole('checkbox', {
+			name: 'Enable test data',
+			exact: true,
+		})
+
+		// Disable test data page, navigate to project, and assert that test data tab is not visible.
+		{
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', true)
+			await enableTestDataCheckbox.click()
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', false)
+
+			await main
+				.locator('header')
+				.getByRole('button', { name: 'Go back.', exact: true })
+				.click()
+
+			await page
+				.getByRole('link', {
+					name: `Go to project ${projectParams.projectName}.`,
+					exact: true,
+				})
+				.click()
+
+			await expect(
+				page
+					.getByRole('navigation', { name: 'Project navigation', exact: true })
+					.getByRole('link', { name: 'Test Data', exact: true }),
+			).not.toBeVisible()
+		}
+
+		// Re-enable test data page
+		{
+			await page
+				.getByRole('navigation', { name: 'Project navigation', exact: true })
+				.getByRole('link', { name: 'Settings', exact: true })
+				.click()
+
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', false)
+			await enableTestDataCheckbox.click()
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', true)
+
+			await main
+				.locator('header')
+				.getByRole('button', { name: 'Go back.', exact: true })
+				.click()
+
+			await expect(
+				page
+					.getByRole('navigation', { name: 'Project navigation', exact: true })
+					.getByRole('link', { name: 'Test Data', exact: true }),
+			).toBeVisible()
+		}
+
+		// Navigate to test data page, navigate to settings, disable test data page, and assert not being able to access test data page.
+		{
+			await page
+				.getByRole('navigation', { name: 'Project navigation', exact: true })
+				.getByRole('link', { name: 'Test Data', exact: true })
+				.click()
+
+			await page
+				.getByRole('navigation', { name: 'Project navigation', exact: true })
+				.getByRole('link', { name: 'Settings', exact: true })
+				.click()
+
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', true)
+			await enableTestDataCheckbox.click()
+			await expect(enableTestDataCheckbox).toHaveJSProperty('checked', false)
+
+			await main
+				.locator('header')
+				.getByRole('button', { name: 'Go back.', exact: true })
+				.click()
+
+			await expect(
+				page
+					.getByRole('navigation', { name: 'Project navigation', exact: true })
+					.getByRole('link', { name: 'Test Data', exact: true }),
+			).not.toBeVisible()
+
+			await page.waitForURL((url) => {
+				return new URLPattern({
+					pathname: '/app/projects/:projectId',
+				}).test({ pathname: url.hash.slice(1) })
+			})
 		}
 	} finally {
 		// 3. Cleanup

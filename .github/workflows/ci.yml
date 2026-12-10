@@ -34,7 +34,7 @@ jobs:
 
       - name: Use Node.js
         id: setup-node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -86,7 +86,7 @@ jobs:
           persist-credentials: false
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -130,7 +130,7 @@ jobs:
           persist-credentials: false
 
       - name: Use Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: '.nvmrc'
 
@@ -152,7 +152,7 @@ jobs:
           COMAPEO_TEST: 'true'
           ONLINE_STYLE_URL: ${{ secrets.ONLINE_STYLE_URL }}
           SENTRY_DSN: ${{ vars.COMAPEO_SENTRY_DSN }}
-          VITE_FEATURE_TEST_DATA_UI: 'true'
+          VITE_FEATURE_TESTING_SETTINGS: 'true'
           ### Uncomment the following if sourcemap uploads are needed for improved debugging
           # SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
           # SENTRY_ORG: ${{ secrets.SENTRY_ORG }}

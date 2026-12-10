@@ -17,6 +17,7 @@ import { CoordinateSystemSection } from './-sections/coordinate-system-section.t
 import { DataAndPrivacySection } from './-sections/data-and-privacy-section.tsx'
 import { DeviceNameSection } from './-sections/device-name-section.tsx'
 import { LanguageSection } from './-sections/language-section.tsx'
+import { TestingSection } from './-sections/testing-section.tsx'
 import { UnitSystemSection } from './-sections/unit-system-section.tsx'
 
 export const Route = createFileRoute('/app/settings/')({
@@ -102,6 +103,11 @@ function RouteComponent() {
 							<Divider />
 
 							<AboutCoMapeoSection />
+
+							{__APP_TYPE__ !== 'production' &&
+							import.meta.env.VITE_FEATURE_TESTING_SETTINGS === 'true' ? (
+								<TestingSection />
+							) : null}
 						</Stack>
 					</Container>
 				</Suspense>

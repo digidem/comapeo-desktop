@@ -45,13 +45,11 @@ import { getLocaleStateQueryOptions } from '../../../../lib/queries/app-settings
 import { createGlobalMutationsKey } from '../../../../lib/queries/global-mutations.ts'
 
 export const Route = createFileRoute('/app/projects/$projectId/test-data')({
-	beforeLoad: async ({ params }) => {
+	beforeLoad: async ({ context, params }) => {
+		const { testingSettingsStore } = context
 		const { projectId } = params
 
-		if (
-			__APP_TYPE__ === 'production' ||
-			import.meta.env.VITE_FEATURE_TEST_DATA_UI !== 'true'
-		) {
+		if (!testingSettingsStore.instance.getState().enableTestData) {
 			throw Route.redirect({
 				to: '/app/projects/$projectId',
 				params: { projectId },
@@ -90,7 +88,11 @@ const MIN_BOUNDED_DISTANCE_KM = 0.1
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const [notification, setNotification] = useState<{
 		type: 'success'

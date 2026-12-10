@@ -38,7 +38,11 @@ function RouteComponent() {
 
 	const router = useRouter()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const backIconSize = useIconSizeBasedOnTypography({
 		variant: 'pageTitle',
@@ -66,7 +70,7 @@ function RouteComponent() {
 						}
 
 						router.navigate({
-							to: '/app/projects/$projectId/settings',
+							to: '/app/projects/$projectId/team/invite',
 							params: { projectId },
 							replace: true,
 						})

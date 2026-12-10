@@ -97,7 +97,11 @@ export const Route = createFileRoute(
 })
 
 function RouteComponent() {
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const intl = useIntl()
 
@@ -197,6 +201,7 @@ function RouteAwareDataList({ projectId }: { projectId: string }) {
 		select: (data) => {
 			return data.todayDate
 		},
+		structuralSharing: false,
 	})
 
 	const categoriesFilter = Route.useSearch({

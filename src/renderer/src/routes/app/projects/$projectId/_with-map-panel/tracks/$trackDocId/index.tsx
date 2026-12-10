@@ -96,7 +96,17 @@ function RouteComponent() {
 
 	const router = useRouter()
 
-	const { projectId, trackDocId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const trackDocId = Route.useParams({
+		select: (params) => {
+			return params.trackDocId
+		},
+	})
 
 	const { data: lang } = useSuspenseQuery({
 		...getLocaleStateQueryOptions(),

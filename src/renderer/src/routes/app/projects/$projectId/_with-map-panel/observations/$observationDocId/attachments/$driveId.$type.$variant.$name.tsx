@@ -44,11 +44,7 @@ import { AudioPlayback } from './-audio-playback.tsx'
 const BlobIdSchema = v.variant('type', [
 	v.object({
 		type: v.literal('photo'),
-		variant: v.union([
-			v.literal('original'),
-			v.literal('preview'),
-			v.literal('thumbnail'),
-		]),
+		variant: v.picklist(['original', 'preview', 'thumbnail']),
 		driveId: v.string(),
 		name: v.string(),
 	}),
@@ -147,7 +143,24 @@ function RouteComponent() {
 
 	const [showDeleteSuccess, setShowDeleteSuccess] = useState(false)
 
-	const { projectId, observationDocId, ...blobId } = Route.useParams()
+	const blobId = Route.useParams({
+		select: (params) => {
+			const { projectId: _, observationDocId: __, ...blobParams } = params
+			return blobParams
+		},
+	})
+
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
+
+	const observationDocId = Route.useParams({
+		select: (params) => {
+			return params.observationDocId
+		},
+	})
 
 	return showDeleteSuccess ? (
 		<DeleteSuccessPanelLayout

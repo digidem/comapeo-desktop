@@ -40,10 +40,10 @@ export const Route = createFileRoute(
 
 const DOWNLOAD_DATA_MUTATION_KEY = createGlobalMutationsKey(['download-data'])
 
-const DataToDownloadSchema = v.union([
-	v.literal('observations'),
-	v.literal('observations-with-media'),
-	v.literal('tracks'),
+const DataToDownloadSchema = v.picklist([
+	'observations',
+	'observations-with-media',
+	'tracks',
 ])
 
 type DataToDownload = v.InferOutput<typeof DataToDownloadSchema>
@@ -53,7 +53,11 @@ const onChangeSchema = v.object({ dataToDownload: DataToDownloadSchema })
 function RouteComponent() {
 	const intl = useIntl()
 
-	const { projectId } = Route.useParams()
+	const projectId = Route.useParams({
+		select: (params) => {
+			return params.projectId
+		},
+	})
 
 	const router = useRouter()
 
