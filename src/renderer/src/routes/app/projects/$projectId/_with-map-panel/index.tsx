@@ -182,11 +182,11 @@ function RouteComponent() {
 
 				<PanelBody>
 					<ButtonLink
-						to="/app/projects/$projectId/team/invite"
+						to="/app/projects/$projectId/exchange"
 						params={{ projectId }}
 						variant="text"
 					>
-						{intl.formatMessage(m.inviteCollaboratorsPanelInviteLink)}
+						{intl.formatMessage(m.openExchangePanelLink)}
 					</ButtonLink>
 				</PanelBody>
 			</PanelLayout>
