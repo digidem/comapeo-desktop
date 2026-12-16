@@ -1,5 +1,4 @@
 import { execSync } from 'node:child_process'
-import { mkdirSync } from 'node:fs'
 import fs from 'node:fs/promises'
 import { arch, platform } from 'node:os'
 import path from 'node:path'
@@ -14,6 +13,7 @@ import { AutoUnpackNativesPlugin } from '@electron-forge/plugin-auto-unpack-nati
 import { PluginBase } from '@electron-forge/plugin-base'
 import { FusesPlugin } from '@electron-forge/plugin-fuses'
 import type {
+	ForgeArch,
 	ForgeConfig,
 	ForgeConfigPlugin,
 	ForgeHookFn,
@@ -419,41 +419,173 @@ export default {
 
 			return packageJson
 		},
-		// NOTE: Creates an output directory at `out/distributables` that contains just the distributable assets.
-		// Used by the [`create-builds`](./github/workflows/create-builds.yml) workflow
+		// NOTE: Does the following
+		// 1. Creates an output directory at `out/distributables` that contains just the distributable assets (see [`create-builds`](./github/workflows/create-builds.yml) workflow).
+		// 2. Creates an output directory at `out/manifests` that contains builds manifest files used for remote storage upload (see [relevant script](./scripts/upload-release-to-remote-storage.ts)).
 		postMake: async (config, makeResults) => {
-			const destinationDir = path.join(
-				config.outDir || './out',
-				'distributables',
-			)
+			const outDir =
+				config.outDir || fileURLToPath(new URL('./out', import.meta.url))
+			const distributablesDir = path.join(outDir, 'distributables')
+			const manifestsDir = path.join(outDir, 'manifests')
 
-			try {
-				mkdirSync(destinationDir)
-			} catch (err) {
-				if (
-					// eslint-disable-next-line @typescript-eslint/no-explicit-any
-					(err as any).code !== 'EEXIST'
-				) {
-					throw err
-				}
+			// 1. Create output directories
+			await fs.mkdir(distributablesDir, { recursive: true })
+			await fs.mkdir(manifestsDir, { recursive: true })
+
+			const APP_TYPE_TO_BUILD_TYPE: Record<
+				typeof APP_TYPE,
+				'pre' | 'rc' | 'release'
+			> = {
+				development: 'pre',
+				internal: 'pre',
+				'release-candidate': 'rc',
+				production: 'release',
 			}
 
-			const artifacts = makeResults.flatMap((result) => result.artifacts)
+			const normalizedMakeResults = makeResults.map((result) => {
+				return {
+					...result,
+					artifacts: result.artifacts.map((artifactPath) => {
+						const parsedArtifact = path.parse(artifactPath)
 
+						let name = parsedArtifact.name
+
+						if (name.includes(' ')) {
+							console.log(`⚠️ Replacing spaces in "${name}" with underscores`)
+							name = name.replaceAll(' ', '_')
+						}
+
+						const normalizedFilename = `${name}${parsedArtifact.ext}`
+
+						return {
+							originalArtifactPath: artifactPath,
+							updatedArtifactPath: path.join(
+								distributablesDir,
+								normalizedFilename,
+							),
+							normalizedFilename,
+						}
+					}),
+				}
+			})
+
+			// 2. Copy artifacts to relevant output directory.
 			await Promise.all(
-				artifacts.map((a) => {
-					const parsedArtifact = path.parse(a)
+				normalizedMakeResults
+					.flatMap((result) => result.artifacts)
+					.map(async ({ originalArtifactPath, updatedArtifactPath }) => {
+						await fs.cp(originalArtifactPath, updatedArtifactPath)
+						console.log(`✅ Copied make artifact to ${updatedArtifactPath}`)
+					}),
+			)
 
-					let name = parsedArtifact.name
+			const platformToBuildsMap = new Map<
+				`${string}:${string}`,
+				Array<{
+					arch: ForgeArch
+					artifactPath: string
+					uploadPath: string
+					platform: string
+					type: string
+				}>
+			>()
 
-					if (name.includes(' ')) {
-						console.log(`⚠️ Replacing spaces in "${name}" with underscores`)
-						name = name.replaceAll(' ', '_')
+			for (const result of normalizedMakeResults) {
+				let platform: 'macos' | 'windows' | 'linux'
+
+				switch (result.platform) {
+					case 'darwin': {
+						platform = 'macos'
+						break
+					}
+					case 'linux': {
+						platform = 'linux'
+						break
+					}
+					case 'win32': {
+						platform = 'windows'
+						break
+					}
+					default: {
+						console.log('Ignoring maker result for platform', result.platform)
+						continue
+					}
+				}
+
+				let assetType:
+					'AppImage' | 'deb' | 'dmg' | 'exe' | 'rpm' | 'zip' | undefined
+
+				switch (result.maker) {
+					case 'AppImage': {
+						assetType = 'AppImage'
+						break
+					}
+					case 'deb': {
+						assetType = 'deb'
+						break
+					}
+					case 'dmg': {
+						assetType = 'dmg'
+						break
+					}
+					case 'rpm': {
+						assetType = 'rpm'
+						break
+					}
+					case 'squirrel': {
+						assetType = 'exe'
+						break
+					}
+					case 'zip': {
+						assetType = 'zip'
+						break
+					}
+					default: {
+						console.log('⚠️ Ignoring make result of maker:', result.maker)
+					}
+				}
+
+				if (!assetType) {
+					continue
+				}
+
+				const matchingArtifact = result.artifacts.find((a) =>
+					a.normalizedFilename.endsWith(`.${assetType}`),
+				)
+
+				if (!matchingArtifact) {
+					throw new Error(`Did not find matching artifact for ${assetType}`)
+				}
+
+				const key = `${platform}:${result.arch}` as const
+				const uploadPathBase = `${platform}/${APP_TYPE_TO_BUILD_TYPE[APP_TYPE]}/${packageJSON.version}/`
+
+				platformToBuildsMap.set(key, [
+					...(platformToBuildsMap.get(key) || []),
+					{
+						arch: result.arch,
+						artifactPath: matchingArtifact.updatedArtifactPath,
+						platform,
+						type: assetType,
+						uploadPath: `${uploadPathBase}${matchingArtifact.normalizedFilename}`,
+					},
+				])
+			}
+
+			// 3. Write build manifests to relevant output directory.
+			await Promise.all(
+				Array.from(platformToBuildsMap.entries()).map(async ([key, value]) => {
+					const [platform, arch] = key.split(':')
+
+					if (!(platform && arch)) {
+						throw new Error(`Unexpected platform + arch: ${{ platform, arch }}`)
 					}
 
-					const basenameToUse = `${name}${parsedArtifact.ext}`
+					const targetPath = path.join(manifestsDir, `${platform}_${arch}.json`)
 
-					return fs.cp(a, path.join(destinationDir, basenameToUse))
+					await fs.writeFile(targetPath, JSON.stringify(value))
+
+					console.log(`✅ Created builds manifest file at ${targetPath}`)
 				}),
 			)
 		},
