@@ -37,7 +37,7 @@ const inputDir = isAbsolute(values.input)
 	? values.input
 	: join(process.cwd(), values.input)
 
-const inputFiles = globSync('*.json', { cwd: inputDir })
+const inputFiles = globSync('*.manifest.json', { cwd: inputDir })
 
 const BuildSchema = v.object({
 	arch: v.string(),

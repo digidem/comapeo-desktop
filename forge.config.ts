@@ -581,7 +581,10 @@ export default {
 						throw new Error(`Unexpected platform + arch: ${{ platform, arch }}`)
 					}
 
-					const targetPath = path.join(manifestsDir, `${platform}_${arch}.json`)
+					const targetPath = path.join(
+						manifestsDir,
+						`${platform}_${arch}.manifest.json`,
+					)
 
 					await fs.writeFile(targetPath, JSON.stringify(value))
 
