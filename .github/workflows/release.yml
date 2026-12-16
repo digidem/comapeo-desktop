@@ -20,33 +20,29 @@ on:
     branches:
       - 'release/**'
 
+permissions: {}
+
 jobs:
   create_release:
     name: Create release
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       tag_name: ${{ steps.tag_name.outputs.tag_name }}
       release_url: ${{ steps.release.outputs.release_url }}
     steps:
-      - name: Create GitHub App Token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          token: ${{ steps.app-token.outputs.token }}
           sparse-checkout: |
             .github/update-npm-version/action.yml
             .nvmrc
             package.json
             package-lock.json
           sparse-checkout-cone-mode: false
-          persist-credentials: true
+          persist-credentials: false
 
       - name: Use Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -57,7 +53,7 @@ jobs:
       - name: Update npm version
         uses: $/.github/update-npm-version
 
-      - run: npm install --no-save semver
+      - run: npm install --ignore-scripts --no-save semver
         shell: bash
 
       # Has format of v<minor>.<patch>
@@ -67,6 +63,15 @@ jobs:
           tag_version=$(node -e "const {version} = require('./package.json'); const semver = require('semver'); const parsed = semver.parse(version); console.log(parsed.minor + '.' + parsed.patch);")
           echo "tag_name=v$tag_version" >> $GITHUB_OUTPUT
 
+      - name: Create GitHub App Token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        id: app-token
+        with:
+          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for creating a GitHub release
+          permission-contents: write
+
       - name: Create release on GitHub
         id: release
         env:
@@ -74,22 +79,40 @@ jobs:
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ steps.tag_name.outputs.tag_name }}
         run: |
-          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME")
+          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME" --target "$GITHUB_SHA")
           echo "release_url=$release_url" >> $GITHUB_OUTPUT
 
   build:
     name: Create builds
     needs: create_release
+    permissions:
+      contents: read
     uses: $/.github/workflows/create-builds.yml
     with:
       app_type: 'production'
       build_sha: ${{ github.sha }}
-    secrets: inherit
+    secrets:
+      APPLE_SIGN_CERT: ${{ secrets.APPLE_SIGN_CERT }}
+      APPLE_SIGN_CERT_PASSWORD: ${{ secrets.APPLE_SIGN_CERT_PASSWORD }}
+      APPLE_APP_STORE_CONNECT_AUTH_KEY: ${{ secrets.APPLE_APP_STORE_CONNECT_AUTH_KEY }}
+      APPLE_APP_STORE_CONNECT_KEY_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ID }}
+      APPLE_APP_STORE_CONNECT_KEY_ISSUER: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ISSUER }}
+      AZURE_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
+      AZURE_CODE_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_CODE_SIGNING_ACCOUNT_NAME }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      COMAPEO_METRICS_ACCESS_TOKEN: ${{ secrets.COMAPEO_METRICS_ACCESS_TOKEN }}
+      ONLINE_STYLE_URL: ${{ secrets.ONLINE_STYLE_URL }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+      SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
 
   upload_builds:
     name: Upload builds
     runs-on: ubuntu-latest
     needs: [create_release, build]
+    permissions: {}
     steps:
       - name: Download artifacts
         id: download
@@ -105,6 +128,8 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for adding assets to a GitHub release
+          permission-contents: write
 
       - name: Upload to GitHub release
         working-directory: ${{ steps.download.outputs.download-path }}
@@ -118,6 +143,7 @@ jobs:
     name: Comment
     needs: [create_release, upload_builds]
     runs-on: ubuntu-latest
+    permissions: {}
     env:
       RELEASE_URL: ${{ needs.create_release.outputs.release_url }}
     steps:
@@ -127,6 +153,8 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for adding a comment on a pull request
+          permission-pull-requests: write
 
       - name: Comment on PR
         env:

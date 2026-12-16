@@ -14,6 +14,40 @@ on:
         description: 'SHA of commit to build'
         required: true
         type: string
+    secrets:
+      # Apple code-signing and notarization
+      APPLE_SIGN_CERT:
+        required: true
+      APPLE_SIGN_CERT_PASSWORD:
+        required: true
+      APPLE_APP_STORE_CONNECT_AUTH_KEY:
+        required: true
+      APPLE_APP_STORE_CONNECT_KEY_ID:
+        required: true
+      APPLE_APP_STORE_CONNECT_KEY_ISSUER:
+        required: true
+      # Windows code-signing
+      AZURE_CERTIFICATE_PROFILE_NAME:
+        required: true
+      AZURE_CODE_SIGNING_ACCOUNT_NAME:
+        required: true
+      AZURE_CLIENT_ID:
+        required: true
+      AZURE_CLIENT_SECRET:
+        required: true
+      AZURE_TENANT_ID:
+        required: true
+      # Application configuration
+      COMAPEO_METRICS_ACCESS_TOKEN:
+        required: true
+      ONLINE_STYLE_URL:
+        required: true
+      SENTRY_AUTH_TOKEN:
+        required: true
+      SENTRY_ORG:
+        required: true
+      SENTRY_PROJECT:
+        required: true
 
   workflow_dispatch:
     inputs:
@@ -67,13 +101,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - name: Create GitHub App Token
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        id: app-token
-        with:
-          client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-
       - name: Checkout repository
         env:
           BUILD_SHA: ${{ env.BUILD_SHA }}
