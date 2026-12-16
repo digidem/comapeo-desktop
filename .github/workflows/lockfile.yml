@@ -2,13 +2,20 @@ name: Check Lockfile
 on:
   pull_request:
 
+permissions: {}
+
 jobs:
   lockfile_version:
     name: Lockfile version check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out a copy of the repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Check package-lock.json version has not been changed
         uses: mansona/npm-lockfile-version@85d9138b7776b4f8f768259f8a3e4f2611457d8f # v1
         with:
@@ -16,15 +23,23 @@ jobs:
   lockfile_changes:
     name: Lockfile changes check
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out a copy of the repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: Create GitHub App Token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
           client-id: ${{ vars.LOCKFILE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.LOCKFILE_BOT_PRIVATE_KEY }}
+          # Needed for adding a comment on a pull request
+          permission-pull-requests: write
+
       - name: NPM Lockfile Changes
         # The original doesn't support v3 lockfiles so we use a fork that adds support for them
         # The fork doesn't update comments by an app token, so we use our own fork
