@@ -256,4 +256,6 @@ jobs:
           compression-level: 0
           overwrite: true
           if-no-files-found: error
-          path: out/distributables
+          path: |
+            out/distributables/
+            out/manifests/
