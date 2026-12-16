@@ -33,11 +33,52 @@ on:
         description: 'SHA of head commit of pull request'
         required: true
         type: string
+    secrets:
+      RELEASE_BOT_PRIVATE_KEY:
+        required: true
+      # Apple code-signing and notarization
+      APPLE_SIGN_CERT:
+        required: true
+      APPLE_SIGN_CERT_PASSWORD:
+        required: true
+      APPLE_APP_STORE_CONNECT_AUTH_KEY:
+        required: true
+      APPLE_APP_STORE_CONNECT_KEY_ID:
+        required: true
+      APPLE_APP_STORE_CONNECT_KEY_ISSUER:
+        required: true
+      # Windows code-signing
+      AZURE_CERTIFICATE_PROFILE_NAME:
+        required: true
+      AZURE_CODE_SIGNING_ACCOUNT_NAME:
+        required: true
+      AZURE_CLIENT_ID:
+        required: true
+      AZURE_CLIENT_SECRET:
+        required: true
+      AZURE_TENANT_ID:
+        required: true
+      # Application configuration
+      COMAPEO_METRICS_ACCESS_TOKEN:
+        required: true
+      ONLINE_STYLE_URL:
+        required: true
+      SENTRY_AUTH_TOKEN:
+        required: true
+      SENTRY_ORG:
+        required: true
+      SENTRY_PROJECT:
+        required: true
+
+permissions: {}
 
 jobs:
   build:
     name: Build
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     uses: $/.github/workflows/create-builds.yml
+    permissions:
+      contents: read
     with:
       app_type:
         release-candidate
@@ -64,6 +105,7 @@ jobs:
     name: Comment
     runs-on: ubuntu-latest
     needs: build
+    permissions: {}
     env:
       # When this is run from a comment, we need to manually pass the build sha
       BUILD_SHA: ${{ inputs.build_sha || github.sha }}
@@ -79,6 +121,8 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for adding a comment on a pull request
+          permission-pull-requests: write
 
       - name: Comment on PR
         env:
