@@ -483,7 +483,7 @@ export default {
 				`${string}:${string}`,
 				Array<{
 					arch: ForgeArch
-					artifactPath: string
+					assetName: string
 					uploadPath: string
 					platform: string
 					type: string
@@ -564,7 +564,7 @@ export default {
 					...(platformToBuildsMap.get(key) || []),
 					{
 						arch: result.arch,
-						artifactPath: matchingArtifact.updatedArtifactPath,
+						assetName: matchingArtifact.normalizedFilename,
 						platform,
 						type: assetType,
 						uploadPath: `${uploadPathBase}${matchingArtifact.normalizedFilename}`,

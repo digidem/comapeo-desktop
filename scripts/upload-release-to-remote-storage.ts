@@ -1,7 +1,7 @@
 import { globSync, openAsBlob, readFileSync } from 'node:fs'
 import { extname, isAbsolute, join } from 'node:path'
 import { parseArgs } from 'node:util'
-import { S3mini } from 's3mini'
+import { S3mini, type DataInput } from 's3mini'
 import * as v from 'valibot'
 
 type DownloadsManifest = {
@@ -16,32 +16,43 @@ type DownloadsManifest = {
 const { values } = parseArgs({
 	strict: true,
 	options: {
+		assetsDir: { type: 'string', default: '.' },
 		buildType: { type: 'string' },
 		debug: { type: 'boolean' },
-		input: { type: 'string' },
+		manifestsDir: { type: 'string', default: '.' },
 		version: { type: 'string' },
 	},
 })
 
 v.assert(
 	v.object({
+		assetsDir: v.string(),
 		buildType: v.picklist(['pre', 'rc', 'release']),
 		debug: v.optional(v.boolean()),
-		input: v.string(),
+		manifestsDir: v.string(),
 		version: v.string(),
 	}),
 	values,
 )
 
-const inputDir = isAbsolute(values.input)
-	? values.input
-	: join(process.cwd(), values.input)
+const MANIFESTS_DIR = isAbsolute(values.manifestsDir)
+	? values.manifestsDir
+	: join(process.cwd(), values.manifestsDir)
 
-const inputFiles = globSync('*.manifest.json', { cwd: inputDir })
+const ASSETS_DIR = isAbsolute(values.assetsDir)
+	? values.assetsDir
+	: join(process.cwd(), values.assetsDir)
+
+const manifestFiles = globSync('*.manifest.json', { cwd: MANIFESTS_DIR })
+
+if (manifestFiles.length === 0) {
+	console.error(`No manifest files found at ${MANIFESTS_DIR}`)
+	process.exit(1)
+}
 
 const BuildSchema = v.object({
 	arch: v.string(),
-	artifactPath: v.string(),
+	assetName: v.string(),
 	platform: v.string(),
 	type: v.string(),
 	uploadPath: v.string(),
@@ -50,19 +61,15 @@ type Build = v.InferOutput<typeof BuildSchema>
 
 const buildsManifestEntries: Array<Build> = []
 
-for (const filename of inputFiles) {
+for (const filename of manifestFiles) {
 	const parsedManifest = JSON.parse(
-		readFileSync(join(inputDir, filename), 'utf-8'),
+		readFileSync(join(MANIFESTS_DIR, filename), 'utf-8'),
 	)
 
 	v.assert(v.array(BuildSchema), parsedManifest)
 
 	buildsManifestEntries.push(...parsedManifest)
 }
-
-const downloadsManifestAssets = getDownloadsManifestAssets(
-	buildsManifestEntries,
-)
 
 const s3 = new S3mini({
 	accessKeyId: process.env.R2_ACCESS_KEY!,
@@ -80,61 +87,75 @@ const EXT_TO_CONTENT_TYPE: Record<string, string> = {
 	'.zip': 'application/zip',
 }
 
-const uploadResults = await Promise.allSettled([
-	// Upload manifest file
-	(async () => {
-		const latestJsonUploadPath = `desktop/${values.buildType}/latest.json`
+type UploadInput = {
+	contentType: string | undefined
+	data: DataInput
+	label: string
+	uploadPath: string
+}
 
-		const manifest = JSON.stringify({
-			version: values.version,
-			assets: downloadsManifestAssets,
-		} satisfies DownloadsManifest)
+const uploadManifestInput: UploadInput = {
+	contentType: 'application/json',
+	data: JSON.stringify({
+		version: values.version,
+		assets: getDownloadsManifestAssets(buildsManifestEntries),
+	} satisfies DownloadsManifest),
+	label: 'manifest',
+	uploadPath: `desktop/${values.buildType}/latest.json`,
+}
 
-		const assetLabel = 'manifest'
+if (values.debug) {
+	console.group(uploadManifestInput.label)
+	console.log('Data:', uploadManifestInput.data)
+	console.groupEnd()
+}
 
-		if (values.debug) {
-			console.group(assetLabel)
-			console.log(`Uploading to: ${latestJsonUploadPath}`)
-			console.log(`Data: ${manifest}`)
-			console.groupEnd()
-		}
+const uploadBuildInputs: Array<UploadInput> = await Promise.all(
+	buildsManifestEntries.map(async (entry) => {
+		const contentType = EXT_TO_CONTENT_TYPE[extname(entry.assetName)]
 
-		try {
-			await s3.putObject(latestJsonUploadPath, manifest, 'application/json')
-			console.log(`✅ Uploaded asset: ${assetLabel}`)
-		} catch (reason) {
-			throw new Error(`Failed to upload asset: ${assetLabel}`, {
-				cause: reason,
-			})
-		}
-	})(),
-	// Upload builds
-	...buildsManifestEntries.map(async (entry) => {
-		const contentType = EXT_TO_CONTENT_TYPE[extname(entry.artifactPath)]
+		const label = `${entry.type} (${entry.platform}, ${entry.arch})`
 
-		const fileBlob = await openAsBlob(entry.artifactPath)
-
-		const assetLabel = `${entry.type} (${entry.platform}, ${entry.arch})`
+		const assetPath = join(ASSETS_DIR, entry.assetName)
+		const fileBlob = await openAsBlob(assetPath)
 
 		if (values.debug) {
-			console.group(assetLabel)
-			console.log(`Using artifact at: ${entry.artifactPath}`)
-			console.log(`Uploading to: ${entry.uploadPath}`)
-			console.log(`Content type: ${contentType}`)
+			console.group(label)
+			console.log(`Using artifact at: ${assetPath}`)
 			console.log(`Content size: ${fileBlob.size}`)
 			console.groupEnd()
 		}
 
-		try {
-			await s3.putAnyObject(entry.uploadPath, fileBlob, contentType)
-			console.log(`✅ Uploaded asset: ${assetLabel}`)
-		} catch (reason) {
-			throw new Error(`Failed to upload asset: ${assetLabel}`, {
-				cause: reason,
-			})
+		return {
+			contentType,
+			data: fileBlob,
+			label,
+			uploadPath: entry.uploadPath,
 		}
 	}),
-])
+)
+
+const uploadResults = await Promise.allSettled(
+	[uploadManifestInput, ...uploadBuildInputs].map(
+		async ({ contentType, data, label, uploadPath }) => {
+			if (values.debug) {
+				console.group(label)
+				console.log(`Uploading to: ${uploadPath}`)
+				console.log(`Content type: ${contentType}`)
+				console.groupEnd()
+			}
+
+			try {
+				await s3.putAnyObject(uploadPath, data, contentType)
+				console.log(`✅ Uploaded asset: ${label}`)
+			} catch (reason) {
+				throw new Error(`Failed to upload asset: ${label}`, {
+					cause: reason,
+				})
+			}
+		},
+	),
+)
 
 const failedUploadResults = uploadResults.filter((r) => r.status === 'rejected')
 
