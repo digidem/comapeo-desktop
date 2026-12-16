@@ -25,7 +25,7 @@ outputs:
 runs:
   using: 'composite'
   steps:
-    - run: npm install --no-save semver
+    - run: npm install --no-save --ignore-scripts semver
       shell: bash
     - name: Parse version name
       id: version
