@@ -10,6 +10,8 @@ on:
     # PR is draft
     types: [opened, synchronize, reopened, ready_for_review]
 
+permissions: {}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref_name != github.event.repository.default_branch }}

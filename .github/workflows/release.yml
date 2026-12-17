@@ -20,76 +20,85 @@ on:
     branches:
       - 'release/**'
 
+permissions: {}
+
 jobs:
   create_release:
     name: Create release
     if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     outputs:
       tag_name: ${{ steps.tag_name.outputs.tag_name }}
       release_url: ${{ steps.release.outputs.release_url }}
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            package.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Extract tag name
+        id: tag_name
+        run: |
+          version=$(jq --raw-output '.version' package.json)
+          IFS=. read -r _ minor patch <<< "${version%%[-+]*}"
+          echo "tag_name=v$minor.$patch" >> "$GITHUB_OUTPUT"
+
       - name: Create GitHub App Token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         id: app-token
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          sparse-checkout: |
-            .github/update-npm-version/action.yml
-            .nvmrc
-            package.json
-            package-lock.json
-          sparse-checkout-cone-mode: false
-          persist-credentials: true
-
-      - name: Use Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.nvmrc'
-          package-manager-cache: false
-
-      - name: Update npm version
-        uses: $/.github/update-npm-version
-
-      - run: npm install --no-save semver
-        shell: bash
-
-      # Has format of v<minor>.<patch>
-      - name: Extract tag name
-        id: tag_name
-        run: |
-          tag_version=$(node -e "const {version} = require('./package.json'); const semver = require('semver'); const parsed = semver.parse(version); console.log(parsed.minor + '.' + parsed.patch);")
-          echo "tag_name=v$tag_version" >> $GITHUB_OUTPUT
+          # Needed for creating GitHub release
+          permission-contents: write
 
       - name: Create release on GitHub
         id: release
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ steps.tag_name.outputs.tag_name }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
-          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME")
-          echo "release_url=$release_url" >> $GITHUB_OUTPUT
+          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME" --target "$TARGET_SHA")
+          echo "release_url=$release_url" >> "$GITHUB_OUTPUT"
 
   build:
     name: Create builds
     needs: create_release
+    permissions:
+      contents: read
     uses: $/.github/workflows/create-builds.yml
     with:
       app_type: 'production'
       build_sha: ${{ github.sha }}
-    secrets: inherit
+    secrets:
+      APPLE_SIGN_CERT: ${{ secrets.APPLE_SIGN_CERT }}
+      APPLE_SIGN_CERT_PASSWORD: ${{ secrets.APPLE_SIGN_CERT_PASSWORD }}
+      APPLE_APP_STORE_CONNECT_AUTH_KEY: ${{ secrets.APPLE_APP_STORE_CONNECT_AUTH_KEY }}
+      APPLE_APP_STORE_CONNECT_KEY_ID: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ID }}
+      APPLE_APP_STORE_CONNECT_KEY_ISSUER: ${{ secrets.APPLE_APP_STORE_CONNECT_KEY_ISSUER }}
+      AZURE_CERTIFICATE_PROFILE_NAME: ${{ secrets.AZURE_CERTIFICATE_PROFILE_NAME }}
+      AZURE_CODE_SIGNING_ACCOUNT_NAME: ${{ secrets.AZURE_CODE_SIGNING_ACCOUNT_NAME }}
+      AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+      AZURE_CLIENT_SECRET: ${{ secrets.AZURE_CLIENT_SECRET }}
+      AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+      COMAPEO_METRICS_ACCESS_TOKEN: ${{ secrets.COMAPEO_METRICS_ACCESS_TOKEN }}
+      ONLINE_STYLE_URL: ${{ secrets.ONLINE_STYLE_URL }}
+      SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
+      SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
+      SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
 
   upload_builds:
     name: Upload builds
     runs-on: ubuntu-latest
     needs: [create_release, build]
+    permissions: {}
     steps:
       - name: Download artifacts
         id: download
@@ -105,11 +114,13 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for adding assets to GitHub release
+          permission-contents: write
 
       - name: Upload to GitHub release
         working-directory: ${{ steps.download.outputs.download-path }}
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ needs.create_release.outputs.tag_name }}
         run: gh release upload "$TAG_NAME" * --clobber --repo "$REPOSITORY"
@@ -118,6 +129,7 @@ jobs:
     name: Comment
     needs: [create_release, upload_builds]
     runs-on: ubuntu-latest
+    permissions: {}
     env:
       RELEASE_URL: ${{ needs.create_release.outputs.release_url }}
     steps:
@@ -127,12 +139,15 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for commenting on PR
+          permission-pull-requests: write
 
       - name: Comment on PR
         env:
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           COMMENT_BODY: |
             :rocket: A draft release pointing to ${{ github.event.pull_request.merge_commit_sha }} has been created at ${{ env.RELEASE_URL }}
         run: |
-          gh pr comment $PR_NUMBER --body "$COMMENT_BODY" --repo "$GITHUB_REPOSITORY"
+          gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY"
