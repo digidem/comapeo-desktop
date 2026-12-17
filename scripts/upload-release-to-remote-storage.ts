@@ -78,7 +78,6 @@ const s3 = new S3mini({
 	region: 'auto',
 })
 
-// 1. Upload builds
 const EXT_TO_CONTENT_TYPE: Record<string, string> = {
 	'.deb': 'application/x-debian-package',
 	'.dmg': 'application/x-apple-diskimage',
