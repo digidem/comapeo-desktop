@@ -63,8 +63,9 @@ jobs:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ steps.tag_name.outputs.tag_name }}
+          TARGET_SHA: ${{ github.sha }}
         run: |
-          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME" --target "$GITHUB_SHA")
+          release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME" --target "$TARGET_SHA")
           echo "release_url=$release_url" >> "$GITHUB_OUTPUT"
 
   build:
