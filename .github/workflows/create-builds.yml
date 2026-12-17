@@ -64,6 +64,8 @@ on:
 env:
   BUILD_SHA: ${{ inputs.build_sha || github.sha }}
 
+permissions: {}
+
 jobs:
   validate_inputs:
     name: Validate inputs

@@ -19,6 +19,8 @@ on:
 env:
   COMMIT_SHA: ${{ inputs.commit_sha || github.sha }}
 
+permissions: {}
+
 jobs:
   compile:
     runs-on: ubuntu-latest

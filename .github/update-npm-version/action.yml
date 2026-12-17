@@ -28,4 +28,4 @@ runs:
 
         npm install -g npm@$version
 
-        echo "npm-version=$(npm --version)" >> $GITHUB_OUTPUT
+        echo "npm-version=$(npm --version)" >> "$GITHUB_OUTPUT"

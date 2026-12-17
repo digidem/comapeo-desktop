@@ -40,9 +40,9 @@ jobs:
     steps:
       - name: Check release branch exists
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         # Check inputs with a GitHub API request rather than checking out repo first because it is much faster.
-        run: gh api "repos/$GITHUB_REPOSITORY/branches/$RELEASE_BRANCH" --silent
+        run: gh api "repos/$GH_REPOSITORY/branches/$RELEASE_BRANCH" --silent
 
   rc-pr:
     name: Create Release Candidate PR
@@ -107,16 +107,16 @@ jobs:
 
       - name: Push changes
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RC_BRANCH: ${{ steps.branches.outputs.rc }}
         run: |
-          # Needed for GITHUB_TOKEN to be used
+          # Needed for GH_TOKEN to be used
           gh auth setup-git
           git push origin "$RC_BRANCH"
 
       - name: Create Pull Request
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RC_BRANCH: ${{ steps.branches.outputs.rc }}
           PR_TITLE: Hotfix Release Candidate v${{ steps.version.outputs.releaseShort }}
           PR_BODY: |

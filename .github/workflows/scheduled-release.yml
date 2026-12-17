@@ -105,18 +105,18 @@ jobs:
 
       - name: Push changes
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           TRUNK_BRANCH: ${{ env.TRUNK_BRANCH }}
           RELEASE_BRANCH: ${{ steps.branches.outputs.release }}
           RC_BRANCH: ${{ steps.branches.outputs.rc }}
         run: |
-          # Needed for GITHUB_TOKEN to be used
+          # Needed for GH_TOKEN to be used
           gh auth setup-git
           git push --atomic origin "$TRUNK_BRANCH" "$RELEASE_BRANCH" "$RC_BRANCH"
 
       - name: Create Pull Request
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           RELEASE_BRANCH: ${{ steps.branches.outputs.release }}
           RC_BRANCH: ${{ steps.branches.outputs.rc }}
           PR_TITLE: Release Candidate v${{ steps.version.outputs.releaseShort }}

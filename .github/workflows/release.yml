@@ -37,14 +37,11 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           sparse-checkout: |
-            .github/update-npm-version/action.yml
-            .nvmrc
             package.json
-            package-lock.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Extract tag version and name
+      - name: Extract tag name
         id: tag_name
         run: |
           version=$(jq --raw-output '.version' package.json)
@@ -63,7 +60,7 @@ jobs:
       - name: Create release on GitHub
         id: release
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ steps.tag_name.outputs.tag_name }}
         run: |
@@ -122,7 +119,7 @@ jobs:
       - name: Upload to GitHub release
         working-directory: ${{ steps.download.outputs.download-path }}
         env:
-          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           REPOSITORY: ${{ github.repository }}
           TAG_NAME: ${{ needs.create_release.outputs.tag_name }}
         run: gh release upload "$TAG_NAME" * --clobber --repo "$REPOSITORY"
@@ -151,4 +148,4 @@ jobs:
           COMMENT_BODY: |
             :rocket: A draft release pointing to ${{ github.event.pull_request.merge_commit_sha }} has been created at ${{ env.RELEASE_URL }}
         run: |
-          gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY" --repo "$GITHUB_REPOSITORY"
+          gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY" --repo "$GH_REPOSITORY"
