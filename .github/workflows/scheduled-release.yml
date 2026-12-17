@@ -1,6 +1,6 @@
 # Summary:
 #
-# Initializes a scheduled release. This marks the the feature-freeze of the current release cycle and starts a new release cycle on the develop branch.
+# Initializes a scheduled release. This marks the feature-freeze of the current release cycle and starts a new release cycle on the develop branch.
 #
 # Triggers:
 #
@@ -21,8 +21,7 @@ env:
 on:
   workflow_dispatch:
 
-permissions:
-  contents: write
+permissions: {}
 
 concurrency:
   # Only run one instance of this workflow at a time
@@ -32,7 +31,7 @@ jobs:
   rc-pr:
     name: Create Release Candidate PR
     runs-on: ubuntu-latest
-
+    permissions: {}
     steps:
       - name: Create GitHub App Token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -40,6 +39,10 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
+          # Needed for creating and pushing to remotes
+          permission-contents: write
+          # Needed for creating pull request
+          permission-pull-requests: write
 
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -47,11 +50,13 @@ jobs:
           ref: ${{ env.TRUNK_BRANCH }}
           fetch-depth: 0
           token: ${{ steps.app-token.outputs.token }}
+          persist-credentials: false
 
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
+          package-manager-cache: false
 
       - name: Update npm version
         uses: $/.github/update-npm-version
@@ -62,45 +67,58 @@ jobs:
 
       - name: Get branch names
         id: branches
+        env:
+          RELEASE_SHORT: ${{ steps.version.outputs.releaseShort }}
+          RELEASE_MINOR: ${{ steps.version.outputs.releaseMinor }}
         run: |
-          echo "rc=rc/v${{ steps.version.outputs.releaseShort }}" >> $GITHUB_OUTPUT
-          echo "release=release/v${{ steps.version.outputs.releaseMinor }}.x" >> $GITHUB_OUTPUT
+          echo "rc=rc/v$RELEASE_SHORT" >> "$GITHUB_OUTPUT"
+          echo "release=release/v$RELEASE_MINOR.x" >> "$GITHUB_OUTPUT"
 
       - name: Create branches
+        env:
+          RELEASE_BOT_USER_ID: ${{ vars.RELEASE_BOT_USER_ID }}
+          RELEASE_BRANCH: ${{ steps.branches.outputs.release }}
+          RC_BRANCH: ${{ steps.branches.outputs.rc }}
         run: |
-          git config --global user.name 'awana-release-bot[bot]'
-          git config --global user.email '${{ vars.RELEASE_BOT_USER_ID }}+awana-release-bot[bot]@users.noreply.github.com'
-          git branch ${{ steps.branches.outputs.release }}
-          git checkout -b ${{ steps.branches.outputs.rc }}
+          git config --global user.name "awana-release-bot[bot]"
+          git config --global user.email "$RELEASE_BOT_USER_ID+awana-release-bot[bot]@users.noreply.github.com"
+          git branch "$RELEASE_BRANCH"
+          git checkout -b "$RC_BRANCH"
 
       - name: Set target release version in package.json
+        env:
+          RELEASE_VERSION: ${{ steps.version.outputs.releaseVersion }}
+          RELEASE_SHORT: ${{ steps.version.outputs.releaseShort }}
         run: |
-          npm version ${{ steps.version.outputs.releaseVersion }} --no-git-tag-version
-          git commit -am "chore: prepare for release v${{ steps.version.outputs.releaseShort }}"
+          npm version "$RELEASE_VERSION" --no-git-tag-version
+          git commit -am "chore: prepare for release v$RELEASE_SHORT"
 
       - name: Set next release cycle version on ${{ env.TRUNK_BRANCH }}
+        env:
+          TRUNK_BRANCH: ${{ env.TRUNK_BRANCH }}
+          NEXT_VERSION: ${{ steps.version.outputs.nextVersion }}
+          NEXT_MINOR: ${{ steps.version.outputs.nextMinor }}
         run: |
-          git checkout ${{ env.TRUNK_BRANCH }}
-          npm version ${{ steps.version.outputs.nextVersion }} --no-git-tag-version
-          git commit -am "chore: start v${{ steps.version.outputs.nextMinor }} development iteration"
+          git checkout "$TRUNK_BRANCH"
+          npm version "$NEXT_VERSION" --no-git-tag-version
+          git commit -am "chore: start v$NEXT_MINOR development iteration"
 
       - name: Push changes
-        run: |
-          git push origin ${{ env.TRUNK_BRANCH }}
-          git push origin ${{ steps.branches.outputs.release }}
-          git push origin ${{ steps.branches.outputs.rc }}
         env:
           GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          TRUNK_BRANCH: ${{ env.TRUNK_BRANCH }}
+          RELEASE_BRANCH: ${{ steps.branches.outputs.release }}
+          RC_BRANCH: ${{ steps.branches.outputs.rc }}
+        run: |
+          # Needed for GITHUB_TOKEN to be used
+          gh auth setup-git
+          git push --atomic origin "$TRUNK_BRANCH" "$RELEASE_BRANCH" "$RC_BRANCH"
 
       - name: Create Pull Request
-        run: |
-          gh pr create \
-          --base ${{ steps.branches.outputs.release }} \
-          --head ${{ steps.branches.outputs.rc }} \
-          --title "$PR_TITLE" \
-          --body "$PR_BODY"
         env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          RELEASE_BRANCH: ${{ steps.branches.outputs.release }}
+          RC_BRANCH: ${{ steps.branches.outputs.rc }}
           PR_TITLE: Release Candidate v${{ steps.version.outputs.releaseShort }}
           PR_BODY: |
             This PR tracks QA of the release candidate for v${{ steps.version.outputs.releaseShort }}.
@@ -114,3 +132,9 @@ jobs:
             :construction: An initial Release Candidate build will be triggered shortly, and the build URL will be posted here.
 
             :rocket: Merging this PR will trigger a release build.
+        run: |
+          gh pr create \
+          --base "$RELEASE_BRANCH" \
+          --head "$RC_BRANCH" \
+          --title "$PR_TITLE" \
+          --body "$PR_BODY"
