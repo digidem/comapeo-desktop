@@ -44,24 +44,12 @@ jobs:
           sparse-checkout-cone-mode: false
           persist-credentials: false
 
-      - name: Use Node.js
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: '.nvmrc'
-          package-manager-cache: false
-
-      - name: Update npm version
-        uses: $/.github/update-npm-version
-
-      - run: npm install --ignore-scripts --no-save semver
-        shell: bash
-
-      # Has format of v<minor>.<patch>
-      - name: Extract tag name
+      - name: Extract tag version and name
         id: tag_name
         run: |
-          tag_version=$(node -e "const {version} = require('./package.json'); const semver = require('semver'); const parsed = semver.parse(version); console.log(parsed.minor + '.' + parsed.patch);")
-          echo "tag_name=v$tag_version" >> $GITHUB_OUTPUT
+          version=$(jq --raw-output '.version' package.json)
+          IFS=. read -r _ minor patch <<< "${version%%[-+]*}"
+          echo "tag_name=v$minor.$patch" >> "$GITHUB_OUTPUT"
 
       - name: Create GitHub App Token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -69,7 +57,7 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-          # Needed for creating a GitHub release
+          # Needed for creating GitHub release
           permission-contents: write
 
       - name: Create release on GitHub
@@ -80,7 +68,7 @@ jobs:
           TAG_NAME: ${{ steps.tag_name.outputs.tag_name }}
         run: |
           release_url=$(gh release create "$TAG_NAME" --repo "$REPOSITORY" --draft --generate-notes --title "$TAG_NAME" --target "$GITHUB_SHA")
-          echo "release_url=$release_url" >> $GITHUB_OUTPUT
+          echo "release_url=$release_url" >> "$GITHUB_OUTPUT"
 
   build:
     name: Create builds
@@ -128,7 +116,7 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-          # Needed for adding assets to a GitHub release
+          # Needed for adding assets to GitHub release
           permission-contents: write
 
       - name: Upload to GitHub release
@@ -153,7 +141,7 @@ jobs:
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
-          # Needed for adding a comment on a pull request
+          # Needed for commenting on PR
           permission-pull-requests: write
 
       - name: Comment on PR
@@ -163,4 +151,4 @@ jobs:
           COMMENT_BODY: |
             :rocket: A draft release pointing to ${{ github.event.pull_request.merge_commit_sha }} has been created at ${{ env.RELEASE_URL }}
         run: |
-          gh pr comment $PR_NUMBER --body "$COMMENT_BODY" --repo "$GITHUB_REPOSITORY"
+          gh pr comment "$PR_NUMBER" --body "$COMMENT_BODY" --repo "$GITHUB_REPOSITORY"
